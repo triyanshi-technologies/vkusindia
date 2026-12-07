@@ -27,14 +27,14 @@ export const company = {
     country: RUSSIA,
     countryCode: "RU",
     full: {
-      ru: "Москва, Киевское шоссе 22-й км, 4с5кЕ, 12/22, 4 этаж",
-      en: "22nd km Kievskoye Highway, 4 bld. 5 block E, office 12/22, 4th floor, Moscow",
+      ru: "117342, Россия, г. Москва, вн. тер. г. муниципальный округ Коньково, ул. Бутлерова, д. 17Б",
+      en: "117342, Russia, Moscow, intra-city municipal district of Konkovo, 17B Butlerova Street",
     } satisfies Localized,
     street: {
-      ru: "Киевское шоссе 22-й км, 4с5кЕ, 12/22, 4 этаж",
-      en: "22nd km Kievskoye Highway, 4 bld. 5 block E, office 12/22, 4th floor",
+      ru: "ул. Бутлерова, д. 17Б",
+      en: "17B Butlerova Street",
     } satisfies Localized,
-    mapQuery: "Москва, Киевское шоссе 22-й км, 4с5",
+    mapQuery: "Москва, ул. Бутлерова, 17Б",
   },
 
   people: [
