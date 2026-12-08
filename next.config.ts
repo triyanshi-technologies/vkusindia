@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+/**
+ * LAN_PREVIEW=1 (set only when building for testing on the local network over plain http)
+ * drops `upgrade-insecure-requests`, which would force CSS/JS onto https that a LAN server
+ * can't serve. Vercel never sets it, so the live site keeps the full policy.
+ */
+const lanPreview = process.env.LAN_PREVIEW === "1";
 
 /**
  * Static CSP (no nonces) so every page stays fully prerendered.
@@ -13,12 +19,13 @@ const contentSecurityPolicy = [
   // Product photos are served straight from Sanity's image CDN.
   "img-src 'self' blob: data: https://cdn.sanity.io",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  // The certificate viewer (PDF.js) fetches the PDF from Sanity's file CDN.
+  `connect-src 'self' https://cdn.sanity.io${isDev ? " ws: wss:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  ...(lanPreview ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [

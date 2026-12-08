@@ -26,6 +26,10 @@
       "title": "Production process",
       "description": "How VKUS India chicory is made: from European Orchis seed and harvest to sun drying, roasting at 140 °C, lab testing (COA) and dispatch."
     },
+    "privateLabel": {
+      "title": "Private label chicory",
+      "description": "Chicory from India under your own brand: cubes, granules, roasted and instant powder, and liquid extract. Packaging to your format, lab analysis (COA) and export documents."
+    },
     "privacy": {
       "title": "Privacy and cookie policy",
       "description": "How VKUS India processes personal data and cookies in accordance with Federal Law No. 152-FZ."
@@ -40,6 +44,7 @@
     "products": "Products",
     "process": "Production process",
     "certifications": "Certifications",
+    "privateLabel": "Private label",
     "contact": "Contacts",
     "privacy": "Privacy policy",
     "menu": "Menu",

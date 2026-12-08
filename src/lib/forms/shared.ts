@@ -5,6 +5,8 @@ export const FIELD_LIMITS = {
   phone: { min: 6, max: 25 },
   email: { max: 120 },
   country: { min: 2, max: 60 },
+  company: { min: 2, max: 120 },
+  brand: { max: 80 },
   quantity: { min: 1, max: 10_000_000 },
   subject: { min: 2, max: 120 },
   message: { min: 10, max: 3000 },

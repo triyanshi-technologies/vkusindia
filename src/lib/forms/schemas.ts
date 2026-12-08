@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { PACKAGING_IDS } from "@/content/private-label";
 import { LOCALES } from "@/i18n/config";
 
 import { FIELD_LIMITS, PHONE_PATTERN, type FieldErrors } from "./shared";
@@ -17,29 +18,50 @@ const variants = z
   .preprocess((value) => [value ?? []].flat(), z.array(z.string().trim().max(160)).max(10))
   .transform((list) => list.filter(Boolean));
 
+const slug = z
+  .string()
+  .trim()
+  .max(80)
+  .regex(/^[a-z0-9-]*$/)
+  .optional();
+const name = text(FIELD_LIMITS.name.min, FIELD_LIMITS.name.max);
+const phone = text(FIELD_LIMITS.phone.min, FIELD_LIMITS.phone.max).regex(new RegExp(`^${PHONE_PATTERN}$`));
+const country = text(FIELD_LIMITS.country.min, FIELD_LIMITS.country.max);
+const quantity = z.coerce.number().int().min(FIELD_LIMITS.quantity.min).max(FIELD_LIMITS.quantity.max);
+const comment = z.string().trim().max(FIELD_LIMITS.comment.max).optional();
+
 export const enquirySchema = z.object({
   locale,
-  product: z
-    .string()
-    .trim()
-    .max(80)
-    .regex(/^[a-z0-9-]*$/)
-    .optional(),
-  name: text(FIELD_LIMITS.name.min, FIELD_LIMITS.name.max),
-  phone: text(FIELD_LIMITS.phone.min, FIELD_LIMITS.phone.max).regex(
-    new RegExp(`^${PHONE_PATTERN}$`),
-  ),
+  product: slug,
+  name,
+  phone,
   email,
-  country: text(FIELD_LIMITS.country.min, FIELD_LIMITS.country.max),
-  quantity: z.coerce.number().int().min(FIELD_LIMITS.quantity.min).max(FIELD_LIMITS.quantity.max),
+  country,
+  quantity,
   variant: variants,
-  comment: z.string().trim().max(FIELD_LIMITS.comment.max).optional(),
+  comment,
+  consent,
+});
+
+export const privateLabelSchema = z.object({
+  locale,
+  name,
+  company: text(FIELD_LIMITS.company.min, FIELD_LIMITS.company.max),
+  phone,
+  email,
+  country,
+  brand: z.string().trim().max(FIELD_LIMITS.brand.max).optional(),
+  product: slug,
+  /** Empty = not decided yet. */
+  packaging: z.enum(PACKAGING_IDS).or(z.literal("")).optional(),
+  quantity,
+  comment,
   consent,
 });
 
 export const contactSchema = z.object({
   locale,
-  name: text(FIELD_LIMITS.name.min, FIELD_LIMITS.name.max),
+  name,
   email,
   subject: text(FIELD_LIMITS.subject.min, FIELD_LIMITS.subject.max),
   message: text(FIELD_LIMITS.message.min, FIELD_LIMITS.message.max),
