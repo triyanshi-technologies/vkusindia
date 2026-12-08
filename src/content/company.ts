@@ -11,7 +11,6 @@ export const company = {
 
   /** Every listed number opens a WhatsApp chat; only `callPhone` dials. */
   phones: [
-    { display: "+91 81977 77533", href: "https://wa.me/918197777533", country: INDIA },
     { display: "+91 98250 77622", href: "https://wa.me/919825077622", country: INDIA },
     { display: "+7 925 500 12 54", href: "https://wa.me/79255001254", country: RUSSIA },
   ],
@@ -27,14 +26,14 @@ export const company = {
     country: RUSSIA,
     countryCode: "RU",
     full: {
-      ru: "Москва, Киевское шоссе 22-й км, 4с5кЕ, 12/22, 4 этаж",
-      en: "22nd km Kievskoye Highway, 4 bld. 5 block E, office 12/22, 4th floor, Moscow",
+      ru: "117342, Россия, г. Москва, вн. тер. г. муниципальный округ Коньково, ул. Бутлерова, д. 17Б",
+      en: "117342, Russia, Moscow, intra-city municipal district of Konkovo, 17B Butlerova Street",
     } satisfies Localized,
     street: {
-      ru: "Киевское шоссе 22-й км, 4с5кЕ, 12/22, 4 этаж",
-      en: "22nd km Kievskoye Highway, 4 bld. 5 block E, office 12/22, 4th floor",
+      ru: "ул. Бутлерова, д. 17Б",
+      en: "17B Butlerova Street",
     } satisfies Localized,
-    mapQuery: "Москва, Киевское шоссе 22-й км, 4с5",
+    mapQuery: "Москва, ул. Бутлерова, 17Б",
   },
 
   people: [

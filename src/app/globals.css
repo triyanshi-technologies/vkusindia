@@ -140,6 +140,25 @@
   }
 }
 
+/*
+ * Scroll-in reveal: `.reveal` items inside <Reveal> fade in once it is in view.
+ * Per item: --reveal-i (stagger order), --reveal-x / --reveal-y (start offset), --reveal-scale.
+ * Only opacity and transforms animate; no-JS and reduced-motion users see everything at once.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] .reveal {
+    transition-property: opacity, translate, scale;
+    transition-duration: 700ms;
+    transition-timing-function: var(--ease-soft);
+    transition-delay: calc(var(--reveal-i, 0) * 90ms);
+  }
+  [data-reveal]:not([data-shown]) .reveal {
+    opacity: 0;
+    translate: var(--reveal-x, 0) var(--reveal-y, 1rem);
+    scale: var(--reveal-scale, 1);
+  }
+}
+
 /* Vertical rhythm between page sections: change here to re-space the whole site. */
 @utility section-y {
   @apply py-14 lg:py-20;

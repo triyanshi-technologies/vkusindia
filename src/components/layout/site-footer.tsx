@@ -36,6 +36,9 @@ export async function SiteFooter({ locale, dict }: SiteFooterProps) {
       : categories.map((c) => ({ label: c.name, href: `${productsHref}#${c.id}` }));
   const companyLinks = [
     { label: dict.nav.about, href: href(locale, "/about") },
+    { label: dict.nav.process, href: href(locale, "/process") },
+    { label: dict.nav.certifications, href: href(locale, "/certifications") },
+    { label: dict.nav.privateLabel, href: href(locale, "/private-label") },
     { label: dict.nav.allProducts, href: productsHref },
     { label: dict.nav.contact, href: href(locale, "/contact") },
     { label: dict.nav.privacy, href: href(locale, "/privacy") },

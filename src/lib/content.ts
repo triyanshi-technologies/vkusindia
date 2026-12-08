@@ -4,6 +4,7 @@ import { toPlainText, type PortableTextBlock } from "@portabletext/react";
 import { categories } from "@/content/categories";
 import type {
   CategoryId,
+  Certificate,
   CategoryWithProducts,
   CmsImage,
   Product,
@@ -13,7 +14,12 @@ import type {
 import type { Locale } from "@/i18n/config";
 import { sanityClient } from "@/lib/sanity/client";
 import { toCmsImage } from "@/lib/sanity/image";
-import { PRODUCTS_QUERY, type ProductRow } from "@/lib/sanity/queries";
+import {
+  CERTIFICATES_QUERY,
+  PRODUCTS_QUERY,
+  type CertificateRow,
+  type ProductRow,
+} from "@/lib/sanity/queries";
 
 /**
  * Data access layer. Products come from Sanity; categories are fixed site
@@ -36,6 +42,26 @@ async function fetchProducts(): Promise<ProductRow[]> {
   const rows = await productRowsPromise;
   // Ignore documents whose category isn't one the site knows about.
   return rows.filter((row) => categoryById.has(row.category));
+}
+
+export async function getCertificates(locale: Locale): Promise<Certificate[]> {
+  // Sanity dates are plain YYYY-MM-DD; UTC keeps the day from shifting by time zone.
+  const date = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return (await sanityClient.fetch<CertificateRow[]>(CERTIFICATES_QUERY)).map((row) => ({
+    id: row._id,
+    title: row.title[locale],
+    description: row.description?.[locale]?.trim() || undefined,
+    issuer: row.issuer?.trim() || undefined,
+    number: row.number?.trim() || undefined,
+    issuedAt: row.issuedAt ? date.format(new Date(row.issuedAt)) : undefined,
+    logo: row.logo ? toCmsImage(row.logo) : undefined,
+    pdf: row.pdf,
+  }));
 }
 
 async function fetchListed(): Promise<ProductRow[]> {

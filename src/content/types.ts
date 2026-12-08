@@ -27,6 +27,19 @@ export interface CmsImage {
   lqip?: string;
 }
 
+/** A certificate card in one language; the PDF opens in the on-site viewer. */
+export interface Certificate {
+  id: string;
+  title: string;
+  description?: string;
+  issuer?: string;
+  number?: string;
+  /** Formatted for the locale, e.g. "12 March 2025". */
+  issuedAt?: string;
+  logo?: CmsImage;
+  pdf: string;
+}
+
 /** Categories are fixed site structure, so they live in code; products live in Sanity. */
 export interface CategoryDoc {
   id: CategoryId;

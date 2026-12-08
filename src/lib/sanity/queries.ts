@@ -27,6 +27,38 @@ export const PRODUCTS_QUERY = /* groq */ `
     }
 `;
 
+/** Certificates with a PDF, in display order. */
+export const CERTIFICATES_QUERY = /* groq */ `
+  *[_type == "certificate" && defined(file.asset)] | order(orderRank asc, _createdAt asc) {
+    _id,
+    title,
+    description,
+    issuer,
+    number,
+    issuedAt,
+    "logo": select(defined(logo.asset) => logo {
+      asset,
+      crop,
+      hotspot,
+      "dimensions": asset->metadata.dimensions { width, height },
+      "lqip": asset->metadata.lqip
+    }),
+    "pdf": file.asset->url
+  }
+`;
+
+export interface CertificateRow {
+  _id: string;
+  title: Localized;
+  description: Partial<Localized> | null;
+  issuer: string | null;
+  number: string | null;
+  /** YYYY-MM-DD */
+  issuedAt: string | null;
+  logo: SanityImageField | null;
+  pdf: string;
+}
+
 export interface SanityImageField {
   asset: { _ref: string };
   crop?: { top: number; bottom: number; left: number; right: number };
