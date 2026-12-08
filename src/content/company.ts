@@ -11,7 +11,6 @@ export const company = {
 
   /** Every listed number opens a WhatsApp chat; only `callPhone` dials. */
   phones: [
-    { display: "+91 81977 77533", href: "https://wa.me/918197777533", country: INDIA },
     { display: "+91 98250 77622", href: "https://wa.me/919825077622", country: INDIA },
     { display: "+7 925 500 12 54", href: "https://wa.me/79255001254", country: RUSSIA },
   ],

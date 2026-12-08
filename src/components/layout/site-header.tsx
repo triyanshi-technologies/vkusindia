@@ -28,6 +28,7 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
     { href: href(locale), label: dict.nav.home, exact: true },
     { href: href(locale, "/about"), label: dict.nav.about },
     { href: href(locale, "/products"), label: dict.nav.products },
+    { href: href(locale, "/certifications"), label: dict.nav.certifications },
     { href: href(locale, "/contact"), label: dict.nav.contact },
   ];
   const productsHref = href(locale, "/products");

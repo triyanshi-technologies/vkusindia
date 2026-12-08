@@ -18,6 +18,14 @@
       "title": "Contacts",
       "description": "Offices in Moscow and Rajkot. Phone and WhatsApp +91 98250 77622, email info@vkusindia.com. Send a product enquiry or message."
     },
+    "certifications": {
+      "title": "Certifications",
+      "description": "Certificates of VKUS India. Open any certificate to view it on the site."
+    },
+    "process": {
+      "title": "Production process",
+      "description": "How VKUS India chicory is made: from European Orchis seed and harvest to sun drying, roasting at 140 °C, lab testing (COA) and dispatch."
+    },
     "privacy": {
       "title": "Privacy and cookie policy",
       "description": "How VKUS India processes personal data and cookies in accordance with Federal Law No. 152-FZ."
@@ -30,6 +38,8 @@
     "home": "Home",
     "about": "About",
     "products": "Products",
+    "process": "Production process",
+    "certifications": "Certifications",
     "contact": "Contacts",
     "privacy": "Privacy policy",
     "menu": "Menu",
@@ -184,6 +194,22 @@
     "text": "vkusindia.com may use cookies to improve the website. By continuing to use the site, you consent to the processing of personal data in accordance with the",
     "link": "privacy policy",
     "accept": "Accept and close"
+  },
+  "certifications": {
+    "eyebrow": "Quality",
+    "title": "Certifications",
+    "intro": "Our certificates and quality documents. Open any certificate to view it.",
+    "empty": "Certificates will appear here soon.",
+    "issuer": "Issued by",
+    "number": "No.",
+    "issuedAt": "Issue date",
+    "viewer": {
+      "view": "View certificate",
+      "close": "Close",
+      "loading": "Loading certificate…",
+      "error": "The certificate could not be loaded. Please try again later.",
+      "pages": "Pages: {n}"
+    }
   },
   "footer": {
     "about": "Supplying natural chicory from India. Office in Moscow.",

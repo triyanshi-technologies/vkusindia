@@ -2,8 +2,8 @@ import type { Localized, ProcessRoute } from "./types";
 
 export type ProcessChapterId = "field" | "drying" | "roasting" | "dispatch";
 
-/** Uses shown under the process; the id picks the chip icon. */
-export type ProcessUseId = "coffee" | "caffeineFree" | "bakery" | "confectionery" | "chocolate";
+/** Uses shown under the home overview (wording from the product descriptions); the id picks the photo. */
+export type ProcessUseId = "coffee" | "caffeineFree" | "bakery" | "confectionery" | "supplements";
 
 interface ProcessFact {
   value: string;
@@ -19,6 +19,9 @@ interface ProcessBranch {
 export interface ProcessChapter {
   id: ProcessChapterId;
   title: string;
+  /** One line for the home page overview. */
+  summary: string;
+  imageAlt: string;
   period?: string;
   notes: string[];
   facts: ProcessFact[];
@@ -32,26 +35,49 @@ interface ChicoryProcessCopy {
   eyebrow: string;
   title: string;
   intro: string;
-  navLabel: string;
+  /** Home overview button to the process page. */
+  more: string;
   outputLabel: string;
   chapters: ProcessChapter[];
   usesTitle: string;
-  uses: { id: ProcessUseId; label: string }[];
+  /** Carousel arrow labels. */
+  usesPrev: string;
+  usesNext: string;
+  uses: { id: ProcessUseId; label: string; text: string }[];
 }
 
-/** Home page "seed to cup" section, condensed from the manufacturer's process sheet. */
+// All photos are CC0 / public domain (no attribution required), 4:3 WebP.
+// Sources: Wikimedia Commons, WordPress Photo Directory, rawpixel and StockSnap public-domain collections.
+export const processPhotos: Record<ProcessChapterId, string> = {
+  field: "/images/process/field.webp",
+  drying: "/images/process/drying.webp",
+  roasting: "/images/process/roasting.webp",
+  dispatch: "/images/process/dispatch.webp",
+};
+
+export const usePhotos: Record<ProcessUseId, string> = {
+  coffee: "/images/uses/coffee.webp",
+  caffeineFree: "/images/uses/caffeine-free.webp",
+  bakery: "/images/uses/bakery.webp",
+  confectionery: "/images/uses/confectionery.webp",
+  supplements: "/images/uses/supplements.webp",
+};
+
+/** "Seed to cup": brief overview on home, full chapters on the process page. Condensed from the manufacturer's process sheet. */
 export const chicoryProcess: Localized<ChicoryProcessCopy> = {
   ru: {
     eyebrow: "От семени до чашки",
     title: "Путь цикория",
     intro:
       "Цикорий - холодостойкое растение семейства астровых с характерной горчинкой и высоким содержанием инулина, полезной пребиотической клетчатки. Листовые сорта выращивают ради зелени, корневые - для обжарки и переработки.",
-    navLabel: "Этапы производства",
+    more: "Весь процесс",
     outputLabel: "Продукция этого этапа",
     chapters: [
       {
         id: "field",
         title: "Поле",
+        summary: "Семена из Европы (сорт Orchis), посев в супесчаную почву, сбор урожая в марте - мае",
+        imageAlt: "Цветок цикория",
         period: "сентябрь - май",
         notes: [
           "Семена из Европы, сорт Orchis",
@@ -67,6 +93,8 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       {
         id: "drying",
         title: "Приёмка и сушка",
+        summary: "Мойка, нарезка и сушка на солнце при 35-45 °C до влажности 9-10 %",
+        imageAlt: "Сушка на солнце под открытым небом",
         notes: [
           "Механическая мойка и нарезка, 5 т/ч",
           "Сушка на чёрных листах HDPE, переворачивание дважды в день",
@@ -83,6 +111,8 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       {
         id: "roasting",
         title: "Обжарка",
+        summary: "Обжарка при 140 ± 5 °C, затем упаковка обжаренного цикория или экстракция",
+        imageAlt: "Барабан обжарочной машины",
         notes: [],
         facts: [
           { value: "140 ± 5 °C", label: "температура" },
@@ -101,6 +131,8 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       {
         id: "dispatch",
         title: "Контроль и отгрузка",
+        summary: "Лабораторный анализ (COA), упаковка в мешки HDPE и отгрузка в России и за рубежом",
+        imageAlt: "Мешки на поддоне на складе",
         notes: [
           "Лабораторный анализ (COA): редуцирующие сахара, цвет, экстрактивные вещества, влажность, ситовый анализ",
           "Упаковка в мешки HDPE 300 мкм: порошок 25 кг, кубики 35 кг",
@@ -110,12 +142,14 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       },
     ],
     usesTitle: "Где применяют",
+    usesPrev: "Предыдущие",
+    usesNext: "Следующие",
     uses: [
-      { id: "coffee", label: "Кофейные напитки и добавки к кофе" },
-      { id: "caffeineFree", label: "Горячие напитки без кофеина" },
-      { id: "bakery", label: "Хлебопечение" },
-      { id: "confectionery", label: "Кондитерские изделия" },
-      { id: "chocolate", label: "Шоколадные вкусы" },
+      { id: "coffee", label: "Кофейные напитки и кофезаменители", text: "Основа ароматных напитков и кофезаменителей" },
+      { id: "caffeineFree", label: "Горячие напитки без кофеина", text: "Аромат и вкус, напоминающие кофе, но без кофеина" },
+      { id: "bakery", label: "Хлебопечение", text: "Добавляют в выпечку, каши и десерты" },
+      { id: "confectionery", label: "Кондитерские изделия", text: "Наполнители кондитерских изделий и десерты" },
+      { id: "supplements", label: "Пищевые добавки и БАД", text: "Добавки к пище, БАД и детское питание" },
     ],
   },
   en: {
@@ -123,12 +157,14 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
     title: "The journey of chicory",
     intro:
       "Chicory is a cool-weather plant of the daisy family (Asteraceae), known for its distinct bitter taste and high inulin content, a healthy prebiotic fibre. Leafy varieties are grown for their greens, root varieties for roasting and processing.",
-    navLabel: "Production stages",
+    more: "See the full process",
     outputLabel: "Products from this stage",
     chapters: [
       {
         id: "field",
         title: "Field",
+        summary: "Seeds from Europe (Orchis), sown in sandy loam, harvested March - May",
+        imageAlt: "Chicory flower",
         period: "Sept - May",
         notes: [
           "Seeds from Europe, variety Orchis",
@@ -144,6 +180,8 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       {
         id: "drying",
         title: "Reception and drying",
+        summary: "Washed, diced and sun dried at 35-45 °C to 9-10% moisture",
+        imageAlt: "Sun drying in the open air",
         notes: [
           "Mechanical washing and dicing, 5 t/h",
           "Dried on black HDPE sheets, turned twice a day",
@@ -160,6 +198,8 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       {
         id: "roasting",
         title: "Roasting",
+        summary: "Roasted at 140 ± 5 °C, then packed as roasted chicory or extracted",
+        imageAlt: "Roasting machine drum",
         notes: [],
         facts: [
           { value: "140 ± 5 °C", label: "temperature" },
@@ -178,6 +218,8 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       {
         id: "dispatch",
         title: "Quality and dispatch",
+        summary: "Lab tested (COA), packed in HDPE bags and shipped worldwide",
+        imageAlt: "Sacks stacked on a pallet in a warehouse",
         notes: [
           "Lab analysis (COA): reducing sugars, colour, extractable matter, moisture, sieve test",
           "Packed in 300-micron HDPE bags: powder 25 kg, cubes 35 kg",
@@ -187,12 +229,14 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       },
     ],
     usesTitle: "Where it's used",
+    usesPrev: "Previous",
+    usesNext: "Next",
     uses: [
-      { id: "coffee", label: "Coffee drinks and coffee additive" },
-      { id: "caffeineFree", label: "Caffeine-free hot drinks" },
-      { id: "bakery", label: "Bakery" },
-      { id: "confectionery", label: "Confectionery" },
-      { id: "chocolate", label: "Chocolate flavours" },
+      { id: "coffee", label: "Coffee drinks and coffee substitutes", text: "Basis for aromatic drinks and coffee substitutes" },
+      { id: "caffeineFree", label: "Caffeine-free hot drinks", text: "Coffee-like aroma and taste, without caffeine" },
+      { id: "bakery", label: "Bakery", text: "Added to baked goods, cereals and desserts" },
+      { id: "confectionery", label: "Confectionery", text: "Used in confectionery fillings and desserts" },
+      { id: "supplements", label: "Food additives and supplements", text: "Food additives, dietary supplements and baby food" },
     ],
   },
 };

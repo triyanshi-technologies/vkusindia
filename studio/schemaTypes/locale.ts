@@ -23,6 +23,22 @@ export const localeString = defineType({
   ),
 });
 
+/** Short plain text in both languages, both optional (e.g. a card description). */
+export const localeText = defineType({
+  name: "localeText",
+  title: "Localized text",
+  type: "object",
+  fields: languages.map((lang) =>
+    defineField({
+      name: lang.id,
+      title: lang.title,
+      type: "text",
+      rows: 3,
+      validation: (rule) => rule.max(300),
+    }),
+  ),
+});
+
 /**
  * Rich text limited to what the live descriptions use: paragraphs and subheadings.
  * Shift+Enter inside a paragraph adds a line break, exactly like <br> on the old site.

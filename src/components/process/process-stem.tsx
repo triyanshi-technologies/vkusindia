@@ -10,7 +10,16 @@ import { cn } from "@/lib/utils";
  * line and tags each chapter `data-state="upcoming|passed|current"` for the marker styles.
  * Without JS the full stem shows and no chapter is dimmed.
  */
-export function ProcessStem({ children, className }: { children: ReactNode; className?: string }) {
+export function ProcessStem({
+  children,
+  className,
+  lineClassName = "left-5",
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Horizontal position of the stem; must sit on the chapter markers' centres. */
+  lineClassName?: string;
+}) {
   const listRef = useRef<HTMLOListElement>(null);
   const trackRef = useRef<HTMLSpanElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
@@ -88,12 +97,15 @@ export function ProcessStem({ children, className }: { children: ReactNode; clas
       <span
         ref={trackRef}
         aria-hidden="true"
-        className="absolute top-5 bottom-5 left-5 w-px -translate-x-1/2 bg-line"
+        className={cn("absolute top-5 bottom-5 w-px -translate-x-1/2 bg-line", lineClassName)}
       />
       <span
         ref={fillRef}
         aria-hidden="true"
-        className="absolute top-5 bottom-5 left-5 w-0.5 origin-top -translate-x-1/2 rounded-full bg-leaf transition-transform duration-150 ease-out motion-reduce:transition-none"
+        className={cn(
+          "absolute top-5 bottom-5 w-0.5 origin-top -translate-x-1/2 rounded-full bg-leaf transition-transform duration-150 ease-out motion-reduce:transition-none",
+          lineClassName,
+        )}
       />
       {children}
     </ol>

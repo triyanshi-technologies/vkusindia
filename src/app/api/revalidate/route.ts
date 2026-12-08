@@ -2,11 +2,11 @@ import { isValidSignature, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 
-import { PRODUCTS_TAG } from "@/lib/content";
+import { CERTIFICATES_TAG, PRODUCTS_TAG } from "@/lib/content";
 import { revalidateSecret } from "@/lib/sanity/env";
 
 /**
- * Sanity webhook: called on every product publish/unpublish/delete.
+ * Sanity webhook: called on every product or certificate publish/unpublish/delete.
  * Verifies the signed payload, then marks cached product data stale so the
  * next visitor gets fresh content (stale-while-revalidate, no downtime).
  */
@@ -22,6 +22,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
 
-  revalidateTag(PRODUCTS_TAG, "max");
-  return NextResponse.json({ ok: true, revalidated: PRODUCTS_TAG });
+  // Both are single small queries, so refreshing both on any publish keeps this simple.
+  const tags = [PRODUCTS_TAG, CERTIFICATES_TAG];
+  for (const tag of tags) revalidateTag(tag, "max");
+  return NextResponse.json({ ok: true, revalidated: tags });
 }
