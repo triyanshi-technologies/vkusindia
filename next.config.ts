@@ -19,8 +19,7 @@ const contentSecurityPolicy = [
   // Product photos are served straight from Sanity's image CDN.
   "img-src 'self' blob: data: https://cdn.sanity.io",
   "font-src 'self'",
-  // The certificate viewer (PDF.js) fetches the PDF from Sanity's file CDN.
-  `connect-src 'self' https://cdn.sanity.io${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

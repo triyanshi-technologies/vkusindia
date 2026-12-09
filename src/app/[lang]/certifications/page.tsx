@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { CertificateViewer } from "@/components/certificates/certificate-viewer";
 import { ContactBand } from "@/components/sections/contact-band";
 import { CmsImage } from "@/components/ui/cms-image";
 import { Container } from "@/components/ui/container";
-import { IconCertificate } from "@/components/ui/icons";
+import { buttonClass } from "@/components/ui/button";
+import { IconArrowUpRight, IconCertificate } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -93,7 +93,17 @@ export default async function CertificationsPage({ params }: PageProps<"/[lang]/
                   )}
                   {/* Pinned to the bottom so buttons line up across a row. */}
                   <div className="mt-auto pt-6">
-                    <CertificateViewer title={certificate.title} pdf={certificate.pdf} labels={t.viewer} />
+                    <a
+                      href={certificate.pdf}
+                      target="_blank"
+                      rel="noopener"
+                      type="application/pdf"
+                      className={buttonClass({ variant: "outline" })}
+                    >
+                      {t.view}
+                      <span className="sr-only"> - {certificate.title} {t.opensInNewTab}</span>
+                      <IconArrowUpRight className="size-4" aria-hidden="true" />
+                    </a>
                   </div>
                 </li>
               ))}

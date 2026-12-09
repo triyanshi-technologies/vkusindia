@@ -57,6 +57,12 @@ async function fetchCertificates(): Promise<CertificateRow[]> {
   return sanityClient.fetch<CertificateRow[]>(CERTIFICATES_QUERY);
 }
 
+/** Sanity serves any trailing file name, so the tab and saved file read e.g. "Certificate-of-Incorporation.pdf". */
+function pdfUrl(row: CertificateRow): string {
+  const name = row.title.en.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "certificate";
+  return `${row.pdf}/${name}.pdf`;
+}
+
 export async function getCertificates(locale: Locale): Promise<Certificate[]> {
   // Sanity dates are plain YYYY-MM-DD; UTC keeps the day from shifting by time zone.
   const date = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
@@ -73,7 +79,7 @@ export async function getCertificates(locale: Locale): Promise<Certificate[]> {
     number: row.number?.trim() || undefined,
     issuedAt: row.issuedAt ? date.format(new Date(row.issuedAt)) : undefined,
     logo: row.logo ? toCmsImage(row.logo) : undefined,
-    pdf: row.pdf,
+    pdf: pdfUrl(row),
   }));
 }
 
