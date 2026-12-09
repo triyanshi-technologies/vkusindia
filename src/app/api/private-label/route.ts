@@ -20,7 +20,7 @@ export async function POST(request: Request) {
       const pack = data.packaging;
       const packaging = pack ? bilingual(LOCALES.map((l) => privateLabel[l].packaging[pack].title)) : "";
       return {
-        subject: `Private label enquiry / Запрос private label: ${data.company}`,
+        subject: `Private label enquiry / Запрос СТМ: ${data.company}`,
         replyTo: data.email,
         rows: [
           ["Company / Компания", data.company],

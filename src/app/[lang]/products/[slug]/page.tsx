@@ -31,8 +31,9 @@ import { cn } from "@/lib/utils";
 type Props = PageProps<"/[lang]/products/[slug]">;
 
 const OG_WIDTH = 1200;
-/** Specification rows shown on phones before "show all". */
+/** Specification rows shown before "show all": phones / from sm up. */
 const SPEC_PREVIEW_ROWS = 5;
+const SPEC_PREVIEW_ROWS_WIDE = 10;
 
 /**
  * Pre-builds every product published at build time (listed or not). Products
@@ -132,7 +133,7 @@ export default async function ProductPage({ params }: Props) {
                   <h2 id="specs-title" className="font-serif text-2xl text-ink">
                     {dict.product.specifications}
                   </h2>
-                  {/* Phones show the first rows; the checkbox below reveals the rest (no JS needed). */}
+                  {/* First 5 rows on phones, 10 from sm; the checkbox below reveals the rest (no JS needed). */}
                   <dl className="mt-4 divide-y divide-line border-y border-line text-[0.9375rem]">
                     {product.specifications.map((spec, index) => (
                       <div
@@ -141,6 +142,7 @@ export default async function ProductPage({ params }: Props) {
                           "grid grid-cols-2 gap-4 py-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6 sm:py-3",
                           index >= SPEC_PREVIEW_ROWS &&
                             "max-sm:hidden max-sm:group-has-checked/specs:grid",
+                          index >= SPEC_PREVIEW_ROWS_WIDE && "sm:hidden sm:group-has-checked/specs:grid",
                         )}
                       >
                         <dt className="text-muted-strong">{spec.label}</dt>
@@ -149,7 +151,8 @@ export default async function ProductPage({ params }: Props) {
                     ))}
                   </dl>
                   {product.specifications.length > SPEC_PREVIEW_ROWS && (
-                    <div className="sm:hidden">
+                    // The button is only needed from sm when rows exceed the wider preview.
+                    <div className={cn(product.specifications.length <= SPEC_PREVIEW_ROWS_WIDE && "sm:hidden")}>
                       <input id="specs-more" type="checkbox" className="peer sr-only" />
                       <label
                         htmlFor="specs-more"

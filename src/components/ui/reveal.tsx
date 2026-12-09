@@ -3,27 +3,28 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Marks itself `data-shown` the first time it scrolls into view, then stops observing.
- * The `.reveal` children animate in from CSS (globals.css); without JS or with reduced
- * motion they are simply visible.
+ * Watches every `.reveal` item inside it separately and marks each `data-shown` the first time
+ * about 20% of it is on screen, so items further down animate when the visitor actually reaches
+ * them. Each item is unobserved once shown. The animation itself is CSS (globals.css); without JS
+ * or with reduced motion everything is simply visible.
  */
 export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const root = ref.current;
+    if (!root) return;
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        el.dataset.shown = "";
-        io.disconnect();
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.shown = "";
+          io.unobserve(entry.target);
+        }
       },
-      // Fires once the top edge is ~15% into the viewport; a ratio threshold would never
-      // be reached by sections taller than the screen.
-      { rootMargin: "0px 0px -15% 0px" },
+      { threshold: 0.2 },
     );
-    io.observe(el);
+    root.querySelectorAll(".reveal").forEach((item) => io.observe(item));
     return () => io.disconnect();
   }, []);
 

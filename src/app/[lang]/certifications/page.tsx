@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ContactBand } from "@/components/sections/contact-band";
 import { CmsImage } from "@/components/ui/cms-image";
 import { Container } from "@/components/ui/container";
-import { buttonClass } from "@/components/ui/button";
 import { IconArrowUpRight, IconCertificate } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";
 import { isLocale } from "@/i18n/config";
@@ -56,54 +55,67 @@ export default async function CertificationsPage({ params }: PageProps<"/[lang]/
               {certificates.map((certificate) => (
                 <li
                   key={certificate.id}
-                  className="flex flex-col rounded-3xl border border-line bg-paper p-6 transition-colors duration-300 hover:border-leaf sm:p-7"
+                  // The link stretches over the whole card; the card shows its hover and focus state.
+                  className="group relative flex flex-col rounded-3xl border border-line bg-paper p-6 transition duration-300 hover:-translate-y-0.5 hover:border-leaf hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.25)] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-olive motion-reduce:hover:translate-y-0 sm:p-7"
                 >
-                  <div className="relative grid size-16 place-items-center overflow-hidden rounded-2xl bg-mist text-3xl text-olive">
-                    {certificate.logo ? (
-                      <CmsImage image={certificate.logo} alt="" fill sizes="64px" className="object-contain p-2" />
-                    ) : (
-                      <IconCertificate />
+                  <div className="flex items-center gap-3">
+                    <div className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-mist text-xl text-olive">
+                      {certificate.logo ? (
+                        <CmsImage image={certificate.logo} alt="" fill sizes="40px" className="object-contain p-1.5" />
+                      ) : (
+                        <IconCertificate />
+                      )}
+                    </div>
+                    {certificate.issuer && (
+                      <p className="text-xs leading-snug font-medium tracking-[0.08em] text-muted-strong uppercase">
+                        <span className="sr-only">{t.issuer}: </span>
+                        {certificate.issuer}
+                      </p>
                     )}
                   </div>
-                  <h2 className="mt-6 font-serif text-2xl leading-tight text-ink">{certificate.title}</h2>
-                  {(certificate.issuer || certificate.number || certificate.issuedAt) && (
-                    <dl className="mt-3 space-y-1 text-sm">
-                      {certificate.issuer && (
-                        <div className="flex gap-2">
-                          <dt className="text-muted">{t.issuer}</dt>
-                          <dd className="text-ink">{certificate.issuer}</dd>
-                        </div>
-                      )}
+
+                  <h2 className="mt-5 font-serif text-2xl leading-tight text-ink">{certificate.title}</h2>
+                  {certificate.description && (
+                    <p className="mt-2 text-[0.9375rem] text-muted-strong">{certificate.description}</p>
+                  )}
+
+                  {(certificate.number || certificate.issuedAt) && (
+                    <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 rounded-2xl bg-mist px-4 py-3.5 text-sm">
                       {certificate.number && (
-                        <div className="flex gap-2">
-                          <dt className="text-muted">{t.number}</dt>
-                          <dd className="text-ink tabular-nums">{certificate.number}</dd>
-                        </div>
+                        <>
+                          <dt className="text-xs leading-5 tracking-[0.08em] text-muted uppercase">{t.number}</dt>
+                          <dd className="font-medium break-words text-ink tabular-nums">{certificate.number}</dd>
+                        </>
                       )}
                       {certificate.issuedAt && (
-                        <div className="flex gap-2">
-                          <dt className="text-muted">{t.issuedAt}</dt>
-                          <dd className="text-ink">{certificate.issuedAt}</dd>
-                        </div>
+                        <>
+                          <dt className="text-xs leading-5 tracking-[0.08em] text-muted uppercase">{t.issuedAt}</dt>
+                          <dd className="font-medium text-ink">{certificate.issuedAt}</dd>
+                        </>
                       )}
                     </dl>
                   )}
-                  {certificate.description && (
-                    <p className="mt-3 text-[0.9375rem] text-muted-strong">{certificate.description}</p>
-                  )}
-                  {/* Pinned to the bottom so buttons line up across a row. */}
-                  <div className="mt-auto pt-6">
+
+                  {/* Grows so footers line up across a row, never less than 1.5rem. */}
+                  <div aria-hidden="true" className="min-h-6 flex-1" />
+                  <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
                     <a
                       href={certificate.pdf}
                       target="_blank"
                       rel="noopener"
                       type="application/pdf"
-                      className={buttonClass({ variant: "outline" })}
+                      className="inline-flex items-center gap-2 text-[0.9375rem] font-medium text-olive outline-none after:absolute after:inset-0 after:rounded-3xl group-hover:text-ink"
                     >
                       {t.view}
                       <span className="sr-only"> - {certificate.title} {t.opensInNewTab}</span>
-                      <IconArrowUpRight className="size-4" aria-hidden="true" />
+                      <IconArrowUpRight
+                        className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
+                    <span aria-hidden="true" className="rounded-full bg-mist px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.1em] text-muted-strong">
+                      PDF
+                    </span>
                   </div>
                 </li>
               ))}

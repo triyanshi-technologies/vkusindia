@@ -40,11 +40,32 @@ interface ChicoryProcessCopy {
   outputLabel: string;
   chapters: ProcessChapter[];
   usesTitle: string;
-  /** Carousel arrow labels. */
+  /** Slideshow controls; `{n}` / `{total}` are filled in. */
   usesPrev: string;
   usesNext: string;
-  uses: { id: ProcessUseId; label: string; text: string }[];
+  usesPause: string;
+  usesPlay: string;
+  usesSlide: string;
+  usesProducts: string;
+  uses: ProcessUse[];
 }
+
+/** One "where it's used" slide. Text and facts come from the product descriptions and specs in the CMS. */
+interface ProcessUse {
+  id: ProcessUseId;
+  label: string;
+  text: string;
+  facts: { value: string; label: string }[];
+}
+
+/** Catalogue products (CMS slugs) suited to each use; unknown or unlisted slugs are skipped. */
+export const useProducts: Record<ProcessUseId, string[]> = {
+  coffee: ["roasted-chicory-cubes", "roasted-chicory-granules", "roasted-chicory-powder", "instant-chicory-powder"],
+  caffeineFree: ["instant-chicory-powder", "liquid-chicory-extract"],
+  bakery: ["roasted-chicory-powder", "roasted-chicory-cubes", "liquid-chicory-extract"],
+  confectionery: ["roasted-chicory-cubes", "liquid-chicory-extract"],
+  supplements: ["sun-dried-chicory-cubes", "roasted-chicory-cubes"],
+};
 
 // All photos are CC0 / public domain (no attribution required), 4:3 WebP.
 // Sources: Wikimedia Commons, WordPress Photo Directory, rawpixel and StockSnap public-domain collections.
@@ -52,7 +73,7 @@ export const processPhotos: Record<ProcessChapterId, string> = {
   field: "/images/process/field.webp",
   drying: "/images/process/drying.webp",
   roasting: "/images/process/roasting.webp",
-  dispatch: "/images/process/dispatch.webp",
+  dispatch: "/images/process/dispatch-loading.webp",
 };
 
 export const usePhotos: Record<ProcessUseId, string> = {
@@ -132,7 +153,7 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
         id: "dispatch",
         title: "Контроль и отгрузка",
         summary: "Лабораторный анализ (COA), упаковка в мешки HDPE и отгрузка в России и за рубежом",
-        imageAlt: "Мешки на поддоне на складе",
+        imageAlt: "Поддон с коробками перед погрузкой в грузовик",
         notes: [
           "Лабораторный анализ (COA): редуцирующие сахара, цвет, экстрактивные вещества, влажность, ситовый анализ",
           "Упаковка в мешки HDPE 300 мкм: порошок 25 кг, кубики 35 кг",
@@ -142,14 +163,63 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       },
     ],
     usesTitle: "Где применяют",
-    usesPrev: "Предыдущие",
-    usesNext: "Следующие",
+    usesPrev: "Предыдущий слайд",
+    usesNext: "Следующий слайд",
+    usesPause: "Остановить показ",
+    usesPlay: "Запустить показ",
+    usesSlide: "{n} из {total}",
+    usesProducts: "Наша продукция для этого",
     uses: [
-      { id: "coffee", label: "Кофейные напитки и кофезаменители", text: "Основа ароматных напитков и кофезаменителей" },
-      { id: "caffeineFree", label: "Горячие напитки без кофеина", text: "Аромат и вкус, напоминающие кофе, но без кофеина" },
-      { id: "bakery", label: "Хлебопечение", text: "Добавляют в выпечку, каши и десерты" },
-      { id: "confectionery", label: "Кондитерские изделия", text: "Наполнители кондитерских изделий и десерты" },
-      { id: "supplements", label: "Пищевые добавки и БАД", text: "Добавки к пище, БАД и детское питание" },
+      {
+        id: "coffee",
+        label: "Кофейные напитки и кофезаменители",
+        text: "Жареный цикорий - основа ароматных напитков и кофезаменителей. Корни обжаривают в газовой печи и измельчают в мельнице с контролем температуры - для лучшего аромата и вкуса.",
+        facts: [
+          { value: "140 ± 5 °C", label: "температура обжарки" },
+          { value: "мин. 70 %", label: "экстрактивные вещества, жареные кубики" },
+          { value: "1-5 мм", label: "размер обжаренных гранул" },
+        ],
+      },
+      {
+        id: "caffeineFree",
+        label: "Горячие напитки без кофеина",
+        text: "Растворимый цикорий имеет приятный аромат и вкус, напоминающие кофе, но без кофеина. Жидкий экстракт пьют как самостоятельный напиток, разбавляя водой или молоком.",
+        facts: [
+          { value: "0", label: "кофеина" },
+          { value: "> 30 %", label: "инулина в растворимом порошке" },
+          { value: "Вода или молоко", label: "для разведения жидкого экстракта" },
+        ],
+      },
+      {
+        id: "bakery",
+        label: "Хлебопечение",
+        text: "Цикорий добавляют в выпечку, каши и десерты для приятного аромата. Кубики средней обжарки - сырьё для напитков, десертов и пищевой промышленности.",
+        facts: [
+          { value: "30-60 mesh", label: "помол обжаренного порошка" },
+          { value: "мин. 74 %", label: "экстрагируемость порошка" },
+          { value: "6 месяцев", label: "срок годности порошка" },
+        ],
+      },
+      {
+        id: "confectionery",
+        label: "Кондитерские изделия",
+        text: "Жареные кубики цикория - основа наполнителей кондитерских изделий, кубики средней обжарки идут в десерты. Жидкий экстракт придаёт десертам аромат.",
+        facts: [
+          { value: "мин. 70 %", label: "экстрактивные вещества" },
+          { value: "макс. 15 %", label: "редуцирующие сахара" },
+          { value: "макс. 5 %", label: "влажность жареных кубиков" },
+        ],
+      },
+      {
+        id: "supplements",
+        label: "Пищевые добавки и БАД",
+        text: "Сушёные (не жареные) кубики цикория - природный компонент лекарственных препаратов, БАД, добавок к пище, детского и диетического питания.",
+        facts: [
+          { value: "макс. 10 %", label: "влажность сушёных кубиков" },
+          { value: "мин. 74 %", label: "экстрагируемость" },
+          { value: "Под заказ", label: "размер кубиков - по требованию покупателя" },
+        ],
+      },
     ],
   },
   en: {
@@ -219,7 +289,7 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
         id: "dispatch",
         title: "Quality and dispatch",
         summary: "Lab tested (COA), packed in HDPE bags and shipped worldwide",
-        imageAlt: "Sacks stacked on a pallet in a warehouse",
+        imageAlt: "Pallet of cartons ready to be loaded into a truck",
         notes: [
           "Lab analysis (COA): reducing sugars, colour, extractable matter, moisture, sieve test",
           "Packed in 300-micron HDPE bags: powder 25 kg, cubes 35 kg",
@@ -229,14 +299,63 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
       },
     ],
     usesTitle: "Where it's used",
-    usesPrev: "Previous",
-    usesNext: "Next",
+    usesPrev: "Previous slide",
+    usesNext: "Next slide",
+    usesPause: "Pause slideshow",
+    usesPlay: "Play slideshow",
+    usesSlide: "{n} of {total}",
+    usesProducts: "Our products for this",
     uses: [
-      { id: "coffee", label: "Coffee drinks and coffee substitutes", text: "Basis for aromatic drinks and coffee substitutes" },
-      { id: "caffeineFree", label: "Caffeine-free hot drinks", text: "Coffee-like aroma and taste, without caffeine" },
-      { id: "bakery", label: "Bakery", text: "Added to baked goods, cereals and desserts" },
-      { id: "confectionery", label: "Confectionery", text: "Used in confectionery fillings and desserts" },
-      { id: "supplements", label: "Food additives and supplements", text: "Food additives, dietary supplements and baby food" },
+      {
+        id: "coffee",
+        label: "Coffee drinks and coffee substitutes",
+        text: "Roasted chicory is the basis for aromatic drinks and coffee substitutes. The roots are roasted in a natural-gas roaster and ground in a heat-controlled grinder for better aroma and flavour.",
+        facts: [
+          { value: "140 ± 5 °C", label: "roasting temperature" },
+          { value: "min 70%", label: "extractable matter, roasted cubes" },
+          { value: "1-5 mm", label: "roasted granule size" },
+        ],
+      },
+      {
+        id: "caffeineFree",
+        label: "Caffeine-free hot drinks",
+        text: "Instant chicory has a pleasant aroma and a taste reminiscent of coffee, but is caffeine-free. Liquid extract is enjoyed on its own, diluted with water or milk.",
+        facts: [
+          { value: "0", label: "caffeine" },
+          { value: "> 30%", label: "inulin in instant powder" },
+          { value: "Water or milk", label: "to dilute the liquid extract" },
+        ],
+      },
+      {
+        id: "bakery",
+        label: "Bakery",
+        text: "Chicory is added to baked goods, cereals and desserts for a pleasant aroma. Medium-roast cubes are raw material for drinks, desserts and the food industry.",
+        facts: [
+          { value: "30-60 mesh", label: "roasted powder grind" },
+          { value: "min 74%", label: "powder extractability" },
+          { value: "6 months", label: "powder shelf life" },
+        ],
+      },
+      {
+        id: "confectionery",
+        label: "Confectionery",
+        text: "Roasted chicory cubes are the basis for confectionery fillings, and medium roast goes into desserts. Liquid extract adds aroma to desserts.",
+        facts: [
+          { value: "min 70%", label: "extractable matter" },
+          { value: "max 15%", label: "reducing sugars" },
+          { value: "max 5%", label: "moisture, roasted cubes" },
+        ],
+      },
+      {
+        id: "supplements",
+        label: "Food additives and supplements",
+        text: "Dried (not roasted) chicory cubes are a natural component of medicines, dietary supplements, food additives, baby food and dietary nutrition.",
+        facts: [
+          { value: "max 10%", label: "moisture, sun-dried cubes" },
+          { value: "min 74%", label: "extractability" },
+          { value: "To order", label: "cube size, to the buyer's requirements" },
+        ],
+      },
     ],
   },
 };

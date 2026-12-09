@@ -50,7 +50,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Hero locale={lang} dict={dict} productCount={products.length} inset={photos[0]} />
 
       <ProductShowcase locale={lang} dict={dict} products={products} />
-      <ChicoryProcess locale={lang} />
+      <ChicoryProcess locale={lang} products={products} />
       <TrustBadges locale={lang} />
 
       <section aria-labelledby="about-title" className="section-y">

@@ -28,6 +28,7 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
     { href: href(locale), label: dict.nav.home, exact: true },
     { href: href(locale, "/about"), label: dict.nav.about },
     { href: href(locale, "/products"), label: dict.nav.products },
+    { href: href(locale, "/process"), label: dict.nav.process },
     { href: href(locale, "/certifications"), label: dict.nav.certifications },
     { href: href(locale, "/private-label"), label: dict.nav.privateLabel },
     { href: href(locale, "/contact"), label: dict.nav.contact },
@@ -64,7 +65,8 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
 
           <nav aria-label={dict.nav.primary} className="ml-1 hidden h-full lg:block xl:ml-4">
             <ul className="flex h-full items-center">
-              {items.map((item) =>
+              {/* The logo links home, so the desktop bar skips "Home" to fit seven links; the mobile menu keeps it. */}
+              {items.filter((item) => !item.exact).map((item) =>
                 item.href === productsHref ? (
                   <ProductsMenu
                     key={item.href}

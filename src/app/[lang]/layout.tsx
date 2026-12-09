@@ -119,6 +119,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
           linkLabel={dict.cookie.link}
           linkHref={href(lang, "/privacy")}
           acceptLabel={dict.cookie.accept}
+          label={dict.cookie.label}
         />
         <JsonLd data={organization} />
       </body>

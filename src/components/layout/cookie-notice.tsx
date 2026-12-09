@@ -25,9 +25,11 @@ interface CookieNoticeProps {
   linkLabel: string;
   linkHref: string;
   acceptLabel: string;
+  /** Accessible name of the banner region. */
+  label: string;
 }
 
-export function CookieNotice({ text, linkLabel, linkHref, acceptLabel }: CookieNoticeProps) {
+export function CookieNotice({ text, linkLabel, linkHref, acceptLabel, label }: CookieNoticeProps) {
   // Server snapshot is "pending" so the banner never flashes in prerendered HTML.
   const stored = useSyncExternalStore(subscribe, readConsent, () => "pending");
   const [dismissed, setDismissed] = useState(false);
@@ -46,7 +48,7 @@ export function CookieNotice({ text, linkLabel, linkHref, acceptLabel }: CookieN
   return (
     <div
       role="region"
-      aria-label="Cookie"
+      aria-label={label}
       className="fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-ink p-4 text-[0.8125rem] leading-snug text-paper/80 shadow-2xl sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-md sm:p-5 sm:text-sm"
     >
       <p>
