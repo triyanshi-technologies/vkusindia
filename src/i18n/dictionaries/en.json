@@ -42,7 +42,7 @@
     "home": "Home",
     "about": "About",
     "products": "Products",
-    "process": "Production process",
+    "process": "Process",
     "certifications": "Certifications",
     "privateLabel": "Private label",
     "contact": "Contacts",
@@ -202,7 +202,7 @@
   "certifications": {
     "eyebrow": "Quality",
     "title": "Certifications",
-    "intro": "Our certificates and quality documents. Open any certificate to view it.",
+    "intro": "Excellence You Can Trust, Quality You Can Verify.",
     "empty": "Certificates will appear here soon.",
     "issuer": "Issued by",
     "number": "Number",
