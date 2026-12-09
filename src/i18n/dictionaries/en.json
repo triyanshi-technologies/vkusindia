@@ -207,13 +207,8 @@
     "issuer": "Issued by",
     "number": "No.",
     "issuedAt": "Issue date",
-    "viewer": {
-      "view": "View certificate",
-      "close": "Close",
-      "loading": "Loading certificate…",
-      "error": "The certificate could not be loaded. Please try again later.",
-      "pages": "Pages: {n}"
-    }
+    "view": "View certificate",
+    "opensInNewTab": "(PDF, opens in a new tab)"
   },
   "footer": {
     "about": "Supplying natural chicory from India. Office in Moscow.",

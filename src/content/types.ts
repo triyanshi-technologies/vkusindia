@@ -27,7 +27,7 @@ export interface CmsImage {
   lqip?: string;
 }
 
-/** A certificate card in one language; the PDF opens in the on-site viewer. */
+/** A certificate card in one language; the PDF opens in a new browser tab. */
 export interface Certificate {
   id: string;
   title: string;
