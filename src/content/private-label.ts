@@ -156,7 +156,7 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Contacts", path: "/contact" },
       },
     ],
-    formTitle: "Private Label Enquiry",
+    formTitle: "Private label enquiry",
     formText: "Fill in the form - we will contact you to discuss the product, packaging and volume.",
     form: {
       company: "Company",
