@@ -54,6 +54,7 @@
     "primary": "Основная навигация",
     "breadcrumbs": "Навигационная цепочка",
     "allProducts": "Вся продукция",
+    "more": "Ещё",
     "language": "Язык",
     "switchTo": "Переключить на {language}"
   },

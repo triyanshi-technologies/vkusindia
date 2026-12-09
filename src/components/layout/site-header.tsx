@@ -12,9 +12,9 @@ import { buttonClass } from "@/components/ui/button";
 import { IconArrowRight, IconMail, IconWhatsApp } from "@/components/ui/icons";
 
 import { LanguageSwitcher } from "./language-switcher";
+import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
-import { NavLink } from "./nav-link";
-import { ProductsMenu, type ProductGroup } from "./products-menu";
+import type { ProductGroup } from "./products-menu";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -65,34 +65,15 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
             />
           </Link>
 
-          <nav aria-label={dict.nav.primary} className="ml-1 hidden h-full lg:block xl:ml-4">
-            <ul className="flex h-full items-center">
-              {/* The logo links home, so the desktop bar skips "Home" to fit seven links; the mobile menu keeps it. */}
-              {items.filter((item) => !item.exact).map((item) =>
-                item.href === productsHref ? (
-                  <ProductsMenu
-                    key={item.href}
-                    label={item.label}
-                    href={item.href}
-                    allProductsLabel={dict.nav.allProducts}
-                    groups={productGroups}
-                  />
-                ) : (
-                  <li key={item.href} className="flex h-full items-center">
-                    <NavLink
-                      href={item.href}
-                      exact={item.exact}
-                      className="flex h-full items-center whitespace-nowrap px-2 text-sm font-medium text-ink transition-colors hover:text-olive aria-[current=page]:text-olive xl:px-4 xl:text-[0.9375rem]"
-                    >
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ),
-              )}
-            </ul>
-          </nav>
+          <DesktopNav
+            items={items}
+            productsHref={productsHref}
+            productGroups={productGroups}
+            labels={{ nav: dict.nav.primary, more: dict.nav.more, allProducts: dict.nav.allProducts }}
+          />
 
-          <div className="ml-auto flex items-center gap-3">
+          {/* Never shrinks: the nav gives up space (into "More") instead of overlapping these. */}
+          <div className="ml-auto flex shrink-0 items-center gap-3">
             <LanguageSwitcher locale={locale} {...switcherLabels} className="hidden lg:grid" />
             <div className="hidden lg:block">
               <Link href={enquireHref} className={buttonClass()}>
