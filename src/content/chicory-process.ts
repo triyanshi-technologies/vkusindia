@@ -73,7 +73,7 @@ export const processPhotos: Record<ProcessChapterId, string> = {
   field: "/images/process/field.webp",
   drying: "/images/process/drying.webp",
   roasting: "/images/process/roasting.webp",
-  dispatch: "/images/process/dispatch.webp",
+  dispatch: "/images/process/dispatch-truck.webp",
 };
 
 export const usePhotos: Record<ProcessUseId, string> = {
@@ -153,7 +153,7 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
         id: "dispatch",
         title: "Контроль и отгрузка",
         summary: "Лабораторный анализ (COA), упаковка в мешки HDPE и отгрузка в России и за рубежом",
-        imageAlt: "Мешки на поддоне на складе",
+        imageAlt: "Грузовик с контейнером, готовый к отгрузке",
         notes: [
           "Лабораторный анализ (COA): редуцирующие сахара, цвет, экстрактивные вещества, влажность, ситовый анализ",
           "Упаковка в мешки HDPE 300 мкм: порошок 25 кг, кубики 35 кг",
@@ -289,7 +289,7 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
         id: "dispatch",
         title: "Quality and dispatch",
         summary: "Lab tested (COA), packed in HDPE bags and shipped worldwide",
-        imageAlt: "Sacks stacked on a pallet in a warehouse",
+        imageAlt: "Truck with a cargo container, ready for dispatch",
         notes: [
           "Lab analysis (COA): reducing sugars, colour, extractable matter, moisture, sieve test",
           "Packed in 300-micron HDPE bags: powder 25 kg, cubes 35 kg",
