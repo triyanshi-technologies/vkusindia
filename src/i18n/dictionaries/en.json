@@ -54,6 +54,7 @@
     "primary": "Main navigation",
     "breadcrumbs": "Breadcrumbs",
     "allProducts": "All products",
+    "more": "More",
     "language": "Language",
     "switchTo": "Switch to {language}"
   },
