@@ -27,7 +27,7 @@
       "description": "How VKUS India chicory is made: from European Orchis seed and harvest to sun drying, roasting at 140 °C, lab testing (COA) and dispatch."
     },
     "privateLabel": {
-      "title": "Private label chicory",
+      "title": "Private Label Chicory",
       "description": "Chicory from India under your own brand: cubes, granules, roasted and instant powder, and liquid extract. Packaging to your format, lab analysis (COA) and export documents."
     },
     "privacy": {
@@ -44,7 +44,7 @@
     "products": "Products",
     "process": "Process",
     "certifications": "Certifications",
-    "privateLabel": "Private label",
+    "privateLabel": "Private Label",
     "contact": "Contacts",
     "privacy": "Privacy policy",
     "menu": "Menu",
@@ -92,8 +92,17 @@
     "featuredEyebrow": "Catalogue",
     "featuredTitle": "Our products",
     "featuredText": "Sun-dried and roasted cubes, granules, roasted and instant powder, and liquid chicory extract.",
-    "featuredPerks": ["Natural product", "Caffeine-free", "Coffee substitute", "From India"],
-    "carousel": { "prev": "Previous product", "next": "Next product", "slide": "Product {n} of {total}" },
+    "featuredPerks": [
+      "Natural product",
+      "Caffeine-free",
+      "Coffee substitute",
+      "From India"
+    ],
+    "carousel": {
+      "prev": "Previous product",
+      "next": "Next product",
+      "slide": "Product {n} of {total}"
+    },
     "aboutEyebrow": "About us",
     "aboutTitle": "A reliable name in food import and export",
     "approachEyebrow": "How we work",
@@ -197,7 +206,8 @@
   "cookie": {
     "text": "vkusindia.com may use cookies to improve the website. By continuing to use the site, you consent to the processing of personal data in accordance with the",
     "link": "privacy policy",
-    "accept": "Accept and close"
+    "accept": "Accept and close",
+    "label": "Cookie notice"
   },
   "certifications": {
     "eyebrow": "Quality",
