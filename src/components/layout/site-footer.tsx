@@ -6,7 +6,7 @@ import { company, mapLinks, offices, phoneGroups } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
-import { getCategoriesWithProducts } from "@/lib/content";
+import { getListedProducts } from "@/lib/content";
 import { Container } from "@/components/ui/container";
 import {
   IconChevronDown,
@@ -24,22 +24,15 @@ interface SiteFooterProps {
 const headingClass = "text-sm font-medium tracking-[0.14em] text-paper/45 uppercase";
 
 export async function SiteFooter({ locale, dict }: SiteFooterProps) {
-  const categories = await getCategoriesWithProducts(locale);
-  const productsHref = href(locale, "/products");
-
-  const productLinks =
-    categories.length === 1
-      ? categories[0]!.products.map((p) => ({
-          label: p.name,
-          href: href(locale, `/products/${p.slug}`),
-        }))
-      : categories.map((c) => ({ label: c.name, href: `${productsHref}#${c.id}` }));
+  const productLinks = (await getListedProducts(locale)).map((p) => ({
+    label: p.name,
+    href: href(locale, `/products/${p.slug}`),
+  }));
   const companyLinks = [
     { label: dict.nav.about, href: href(locale, "/about") },
     { label: dict.nav.process, href: href(locale, "/process") },
     { label: dict.nav.certifications, href: href(locale, "/certifications") },
     { label: dict.nav.privateLabel, href: href(locale, "/private-label") },
-    { label: dict.nav.allProducts, href: productsHref },
     { label: dict.nav.contact, href: href(locale, "/contact") },
     { label: dict.nav.privacy, href: href(locale, "/privacy") },
   ];

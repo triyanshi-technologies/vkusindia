@@ -19,7 +19,7 @@ export default async function NotFound() {
       <h1 className="mt-6 font-serif text-4xl text-ink sm:text-5xl">{dict.notFound.title}</h1>
       <p className="mt-5 max-w-lg text-lg text-muted-strong">{dict.notFound.text}</p>
       <div className="mt-10 flex flex-wrap justify-center gap-3">
-        <Link href={href(locale, "/products")} className={buttonClass({ size: "lg" })}>
+        <Link href={`${href(locale)}#products`} className={buttonClass({ size: "lg" })}>
           {dict.common.viewCatalogue}
         </Link>
         <Link href={href(locale)} className={buttonClass({ variant: "outline", size: "lg" })}>

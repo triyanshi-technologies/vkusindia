@@ -8,7 +8,6 @@ import { absoluteUrl, languageAlternates } from "@/lib/seo";
 
 const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
-  { path: "/products", priority: 0.9 },
   { path: "/about", priority: 0.7 },
   { path: "/process", priority: 0.6 },
   { path: "/certifications", priority: 0.6 },

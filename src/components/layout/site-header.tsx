@@ -5,7 +5,7 @@ import { company, phoneGroups } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
-import { getCategoriesWithProducts } from "@/lib/content";
+import { getListedProducts } from "@/lib/content";
 import { Container } from "@/components/ui/container";
 import { buttonClass } from "@/components/ui/button";
 import { IconArrowRight, IconMail, IconWhatsApp } from "@/components/ui/icons";
@@ -13,7 +13,7 @@ import { IconArrowRight, IconMail, IconWhatsApp } from "@/components/ui/icons";
 import { LanguageSwitcher } from "./language-switcher";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
-import type { ProductGroup } from "./products-menu";
+import type { MenuProduct } from "./products-menu";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -21,7 +21,7 @@ interface SiteHeaderProps {
 }
 
 export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
-  const categories = await getCategoriesWithProducts(locale);
+  const listed = await getListedProducts(locale);
   const [primaryPhone] = company.phones;
 
   const items = [
@@ -35,13 +35,10 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
   ];
   const productsHref = href(locale, "/products");
   const enquireHref = `${href(locale, "/contact")}#form`;
-  const productGroups: ProductGroup[] = categories.map((category) => ({
-    label: category.name,
-    href: `${productsHref}#${category.id}`,
-    products: category.products.map((product) => ({
-      label: product.name,
-      href: href(locale, `/products/${product.slug}`),
-    })),
+  const menuProducts: MenuProduct[] = listed.map((product) => ({
+    label: product.name,
+    href: href(locale, `/products/${product.slug}`),
+    image: product.image,
   }));
 
   const switcherLabels = { groupLabel: dict.nav.language, switchLabel: dict.nav.switchTo };
@@ -66,8 +63,8 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
           <DesktopNav
             items={items}
             productsHref={productsHref}
-            productGroups={productGroups}
-            labels={{ nav: dict.nav.primary, more: dict.nav.more, allProducts: dict.nav.allProducts }}
+            products={menuProducts}
+            labels={{ nav: dict.nav.primary, more: dict.nav.more }}
           />
 
           {/* Never shrinks: the nav gives up space (into "More") instead of overlapping these. */}
@@ -82,7 +79,7 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
             <MobileMenu
               items={items}
               productsHref={productsHref}
-              productGroups={productGroups}
+              products={menuProducts}
               contact={{
                 phone: primaryPhone.display,
                 phoneHref: primaryPhone.href,
@@ -94,7 +91,6 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 open: dict.nav.openMenu,
                 close: dict.nav.closeMenu,
                 nav: dict.nav.primary,
-                allProducts: dict.nav.allProducts,
               }}
             >
               <LanguageSwitcher locale={locale} {...switcherLabels} className="lg:hidden" />

@@ -21,16 +21,18 @@ const sanityLoader: ImageLoader = ({ src, width, quality }) => {
 
 type CmsImageProps = Omit<ImageProps, "src" | "loader" | "width" | "height" | "placeholder"> & {
   image: CmsImageData;
+  /** Show the blurred preview while loading (default). */
+  blur?: boolean;
 };
 
-export function CmsImage({ image, alt, fill, ...props }: CmsImageProps) {
+export function CmsImage({ image, alt, fill, blur = true, ...props }: CmsImageProps) {
   return (
     <Image
       loader={sanityLoader}
       src={image.url}
       alt={alt}
       {...(fill ? { fill } : { width: image.width, height: image.height })}
-      {...(image.lqip && { placeholder: "blur" as const, blurDataURL: image.lqip })}
+      {...(blur && image.lqip && { placeholder: "blur" as const, blurDataURL: image.lqip })}
       {...props}
     />
   );

@@ -59,6 +59,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // The product list page was removed: its old URL goes to the "Our products" section of the home page.
+    return [{ source: "/:lang(ru|en)/products", destination: "/:lang#products", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
