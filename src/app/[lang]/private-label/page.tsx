@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
-import { PACKAGING_IDS, privateLabel } from "@/content/private-label";
+import { showcaseImage } from "@/content/pages";
+import { privateLabel } from "@/content/private-label";
 import { PrivateLabelForm } from "@/components/forms/private-label-form";
-import { ProcessSteps } from "@/components/home/process-steps";
+import {
+  PrivateLabelHero,
+  PrivateLabelPackaging,
+  PrivateLabelSteps,
+  PrivateLabelWhy,
+} from "@/components/private-label/sections";
 import { ProductCard, ProductGrid } from "@/components/product/product-card";
 import { ContactBand } from "@/components/sections/contact-band";
-import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { IconArrowRight } from "@/components/ui/icons";
-import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -38,21 +41,15 @@ export default async function PrivateLabelPage({ params }: PageProps<"/[lang]/pr
 
   return (
     <>
-      <PageHeader
+      <PrivateLabelHero
+        locale={lang}
         crumbs={[
           { label: dict.nav.home, href: href(lang) },
           { label: dict.nav.privateLabel, href: href(lang, "/private-label") },
         ]}
         crumbsLabel={dict.nav.breadcrumbs}
-        eyebrow={t.eyebrow}
-        title={t.title}
-      >
-        <p>{t.intro}</p>
-        <Link href="#form" className={buttonClass({ className: "mt-8" })}>
-          {t.cta}
-          <IconArrowRight className="size-4" />
-        </Link>
-      </PageHeader>
+        productCount={products.length}
+      />
 
       {products.length > 0 && (
         <section aria-labelledby="pl-products-title" className="section-y">
@@ -75,49 +72,9 @@ export default async function PrivateLabelPage({ params }: PageProps<"/[lang]/pr
         </section>
       )}
 
-      <ProcessSteps eyebrow={t.stepsEyebrow} title={t.stepsTitle} steps={t.steps} id="pl-steps-title" />
-
-      <section aria-labelledby="pl-packaging-title" className="section-y bg-mist">
-        <Container>
-          <SectionHeading eyebrow={t.packagingEyebrow} title={t.packagingTitle} id="pl-packaging-title">
-            <p>{t.packagingText}</p>
-          </SectionHeading>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4">
-            {PACKAGING_IDS.map((id) => (
-              <li key={id} className="rounded-3xl bg-paper p-7 lg:p-9">
-                <h3 className="font-serif text-[1.375rem] leading-snug text-ink">{t.packaging[id].title}</h3>
-                <p className="mt-2 text-muted-strong">{t.packaging[id].text}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="pl-why-title" className="section-y bg-surface-dark text-paper">
-        <Container>
-          <SectionHeading eyebrow={t.whyEyebrow} title={t.whyTitle} id="pl-why-title" tone="dark" />
-          <ol className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
-            {t.why.map((item, index) => (
-              <li key={item.title} className="flex flex-col border-t border-paper/15 pt-6">
-                <span className="font-serif text-lg text-leaf tabular-nums">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-serif text-2xl leading-snug">{item.title}</h3>
-                <p className="mt-3 text-paper/70">{item.text}</p>
-                {item.link && (
-                  <Link
-                    href={href(lang, item.link.path)}
-                    className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.9375rem] font-medium text-leaf transition-colors hover:text-paper"
-                  >
-                    {item.link.label}
-                    <IconArrowRight className="size-4" />
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <PrivateLabelSteps locale={lang} />
+      <PrivateLabelPackaging locale={lang} />
+      <PrivateLabelWhy locale={lang} />
 
       <section aria-labelledby="pl-form-title" className="section-y">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -125,6 +82,26 @@ export default async function PrivateLabelPage({ params }: PageProps<"/[lang]/pr
             <SectionHeading title={t.formTitle} id="pl-form-title">
               <p>{t.formText}</p>
             </SectionHeading>
+            <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block">
+              <Image
+                src={showcaseImage.src}
+                alt={showcaseImage.alt[lang]}
+                fill
+                sizes="(min-width: 1344px) 520px, 38vw"
+                className="object-cover"
+              />
+            </div>
+            <p className="mt-8 font-medium text-ink lg:mt-10">{t.nextTitle}</p>
+            <ol className="mt-4 space-y-3">
+              {t.nextSteps.map((step, index) => (
+                <li key={step} className="flex items-center gap-3 text-muted-strong">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-leaf font-serif text-ink">
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
           </div>
           <div id="form" className="scroll-mt-28 lg:col-span-7">
             <div className="rounded-[2rem] bg-mist p-6 sm:p-10 lg:p-12">
