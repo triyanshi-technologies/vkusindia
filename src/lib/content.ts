@@ -31,6 +31,8 @@ import {
 
 const EXCERPT_LENGTH = 160;
 const categoryById = new Map(categories.map((c) => [c.id, c]));
+/** Always listed first, whatever the Studio order; the rest keep the Studio order. */
+const PINNED_SLUG = "instant-chicory-powder";
 
 // Static demo builds have no runtime cache, so share the single CMS request
 // while Next prerenders catalogue, product, metadata, and sitemap routes.
@@ -41,7 +43,9 @@ async function fetchProducts(): Promise<ProductRow[]> {
   productRowsPromise ??= sanityClient.fetch<ProductRow[]>(PRODUCTS_QUERY);
   const rows = await productRowsPromise;
   // Ignore documents whose category isn't one the site knows about.
-  return rows.filter((row) => categoryById.has(row.category));
+  return rows
+    .filter((row) => categoryById.has(row.category))
+    .sort((a, b) => Number(b.slug === PINNED_SLUG) - Number(a.slug === PINNED_SLUG));
 }
 
 /** Sanity serves any trailing file name, so the tab and saved file read e.g. "Certificate-of-Incorporation.pdf". */

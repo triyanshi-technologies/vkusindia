@@ -22,7 +22,7 @@ interface PrivateLabelCopy {
   productsText: string;
   stepsEyebrow: string;
   stepsTitle: string;
-  steps: { title: string; text: string }[];
+  steps: { title: string; text: string; photo: string; alt: string }[];
   packagingEyebrow: string;
   packagingTitle: string;
   packagingText: string;
@@ -30,6 +30,16 @@ interface PrivateLabelCopy {
   whyEyebrow: string;
   whyTitle: string;
   why: { title: string; text: string; link?: { label: string; path: string } }[];
+  /** Label printed on the packaging illustrations. */
+  brandLabel: string;
+  heroProductAlt: string;
+  heroPackAlt: string;
+  packagingBadges: Partial<Record<PackagingId, string[]>>;
+  coaChecks: string[];
+  registrations: string[];
+  offices: { city: string; country: string }[];
+  nextTitle: string;
+  nextSteps: string[];
   formTitle: string;
   formText: string;
   form: {
@@ -57,10 +67,30 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     stepsEyebrow: "Как мы работаем",
     stepsTitle: "От запроса до отгрузки",
     steps: [
-      { title: "Запрос", text: "Вы сообщаете продукт, объём и страну поставки через форму или по телефону." },
-      { title: "Продукт и упаковка", text: "Согласуем спецификацию продукта, формат упаковки и маркировку под вашу марку." },
-      { title: "Производство и контроль", text: "Производство, лабораторный анализ (COA) и упаковка." },
-      { title: "Документы и отгрузка", text: "Готовим документы и отгружаем покупателям в России и за рубежом." },
+      {
+        title: "Запрос",
+        text: "Вы сообщаете продукт, объём и страну поставки через форму или по телефону.",
+        photo: "/images/private-label/enquiry.webp",
+        alt: "Работа с запросом на телефоне рядом с ноутбуком",
+      },
+      {
+        title: "Продукт и упаковка",
+        text: "Согласуем спецификацию продукта, формат упаковки и маркировку под вашу марку.",
+        photo: "/images/private-label/labelling.webp",
+        alt: "Наклеивание этикеток на крафт-пакеты",
+      },
+      {
+        title: "Производство и контроль",
+        text: "Производство, лабораторный анализ (COA) и упаковка.",
+        photo: "/images/private-label/lab-analysis.webp",
+        alt: "Лабораторный контроль порошка",
+      },
+      {
+        title: "Документы и отгрузка",
+        text: "Готовим документы и отгружаем покупателям в России и за рубежом.",
+        photo: "/images/process/dispatch-loading.webp",
+        alt: "Поддон с коробками перед погрузкой в грузовик",
+      },
     ],
     packagingEyebrow: "Упаковка",
     packagingTitle: "Форматы упаковки",
@@ -94,6 +124,18 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Контакты", path: "/contact" },
       },
     ],
+    brandLabel: "Ваша марка",
+    heroProductAlt: "Растворимый цикорий высыпается из стеклянной банки",
+    heroPackAlt: "Крафт-пакет без маркировки рядом с чашкой",
+    packagingBadges: { bulk: ["Порошок 25 кг", "Кубики 35 кг"] },
+    coaChecks: ["Редуцирующие сахара", "Цвет", "Экстрактивные вещества", "Влажность", "Ситовый анализ"],
+    registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
+    offices: [
+      { city: "Раджкот", country: "Индия" },
+      { city: "Москва", country: "Россия" },
+    ],
+    nextTitle: "Что дальше",
+    nextSteps: ["Мы свяжемся с вами", "Обсудим продукт, упаковку и объём", "Подготовим предложение"],
     formTitle: "Запрос на выпуск под вашей маркой",
     formText: "Заполните форму - мы свяжемся с вами, чтобы обсудить продукт, упаковку и объём.",
     form: {
@@ -119,10 +161,30 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     stepsEyebrow: "How it works",
     stepsTitle: "From enquiry to dispatch",
     steps: [
-      { title: "Enquiry", text: "Tell us the product, volume and destination country via the form or by phone." },
-      { title: "Product and packaging", text: "We agree the product specification, packaging format and labelling for your brand." },
-      { title: "Production and control", text: "Production, lab analysis (COA) and packing." },
-      { title: "Documents and dispatch", text: "We prepare the documents and ship to buyers, domestic and international." },
+      {
+        title: "Enquiry",
+        text: "Tell us the product, volume and destination country via the form or by phone.",
+        photo: "/images/private-label/enquiry.webp",
+        alt: "Checking an enquiry on a phone beside a laptop",
+      },
+      {
+        title: "Product and packaging",
+        text: "We agree the product specification, packaging format and labelling for your brand.",
+        photo: "/images/private-label/labelling.webp",
+        alt: "Applying labels to kraft paper bags",
+      },
+      {
+        title: "Production and control",
+        text: "Production, lab analysis (COA) and packing.",
+        photo: "/images/private-label/lab-analysis.webp",
+        alt: "Lab check of a powder sample",
+      },
+      {
+        title: "Documents and dispatch",
+        text: "We prepare the documents and ship to buyers, domestic and international.",
+        photo: "/images/process/dispatch-loading.webp",
+        alt: "Pallet of cartons ready to be loaded into a truck",
+      },
     ],
     packagingEyebrow: "Packaging",
     packagingTitle: "Packaging formats",
@@ -156,6 +218,18 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Contacts", path: "/contact" },
       },
     ],
+    brandLabel: "Your brand",
+    heroProductAlt: "Instant chicory powder spilling from a glass jar",
+    heroPackAlt: "Plain kraft stand-up pouch beside a cup",
+    packagingBadges: { bulk: ["Powder 25 kg", "Cubes 35 kg"] },
+    coaChecks: ["Reducing sugars", "Colour", "Extractable matter", "Moisture", "Sieve test"],
+    registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
+    offices: [
+      { city: "Rajkot", country: "India" },
+      { city: "Moscow", country: "Russia" },
+    ],
+    nextTitle: "What happens next",
+    nextSteps: ["We contact you", "We agree the product, packaging and volume", "We prepare an offer"],
     formTitle: "Private label enquiry",
     formText: "Fill in the form - we will contact you to discuss the product, packaging and volume.",
     form: {
