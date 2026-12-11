@@ -30,7 +30,7 @@ export function ProductShowcase({ locale, dict, products }: ProductShowcaseProps
   const t = dict.home;
 
   return (
-    <section aria-labelledby="featured-title" className="section-y">
+    <section id="products" aria-labelledby="featured-title" className="section-y scroll-mt-24">
       <Container className="grid gap-10 md:grid-cols-12 md:items-start lg:gap-12">
         {/* Capped to the screen under the sticky header; on short screens the photo gives up the height. */}
         <div className="flex flex-col md:sticky md:top-24 md:col-span-5 md:max-h-[calc(100svh-7.5rem)] lg:top-26 lg:max-h-[calc(100svh-8rem)]">

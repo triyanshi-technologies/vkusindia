@@ -4,31 +4,77 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FocusEvent, type MouseEvent } from "react";
 
+import type { CmsImage as CmsImageData } from "@/content/types";
+import { CmsImage } from "@/components/ui/cms-image";
 import { Container } from "@/components/ui/container";
 import { IconChevronDown } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-export interface ProductGroup {
+export interface MenuProduct {
   label: string;
   href: string;
-  products: { label: string; href: string }[];
+  image: CmsImageData;
+}
+
+/**
+ * Photo tiles with the name underneath: one row on desktop, a grid in the mobile menu.
+ * The 3:2 photos are cropped into taller tiles, so `sizes` must give the drawn photo
+ * width (tile height x 1.5), not the tile width, or the browser picks a too-small file.
+ */
+export function ProductTiles({
+  products,
+  className,
+  imageClassName,
+  sizes,
+  eager = false,
+}: {
+  products: MenuProduct[];
+  className?: string;
+  imageClassName?: string;
+  sizes: string;
+  eager?: boolean;
+}) {
+  return (
+    <ul className={className}>
+      {products.map((product) => (
+        <li key={product.href}>
+          <Link href={product.href} className="group/tile block">
+            <span className={cn("relative block overflow-hidden rounded-2xl border border-line bg-mist transition-colors duration-300 group-hover/tile:border-leaf", imageClassName)}>
+              <CmsImage
+                image={product.image}
+                alt=""
+                fill
+                sizes={sizes}
+                blur={false}
+                loading={eager ? "eager" : "lazy"}
+                className="object-cover transition-transform duration-500 ease-soft group-hover/tile:scale-105"
+              />
+            </span>
+            <span className="mt-3 block text-[0.8125rem] leading-snug font-medium tracking-[0.06em] text-ink uppercase transition-colors group-hover/tile:text-olive">
+              {product.label}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 interface ProductsMenuProps {
   label: string;
+  /** Prefix of product page URLs, for the active state. */
   href: string;
-  allProductsLabel: string;
-  groups: ProductGroup[];
+  products: MenuProduct[];
 }
 
-/** Desktop mega menu: opens by click or keyboard and closes on outside click, Escape, or navigation. */
-export function ProductsMenu({ label, href, allProductsLabel, groups }: ProductsMenuProps) {
+/** Desktop dropdown of product tiles: opens by click or keyboard, closes on outside click, Escape, blur, or navigation. */
+export function ProductsMenu({ label, href, products }: ProductsMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const pathname = usePathname();
   const rootRef = useRef<HTMLLIElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const active = pathname === href || pathname.startsWith(`${href}/`);
+  const active = pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     if (!open) return;
@@ -74,9 +120,7 @@ export function ProductsMenu({ label, href, allProductsLabel, groups }: Products
         className="flex h-full items-center gap-1 whitespace-nowrap px-2 text-sm font-medium text-ink transition-colors hover:text-olive aria-[current=page]:text-olive xl:px-4 xl:text-[0.9375rem]"
       >
         {label}
-        <IconChevronDown
-          className={cn("text-sm transition-transform duration-200", open && "rotate-180")}
-        />
+        <IconChevronDown className={cn("text-sm transition-transform duration-200", open && "rotate-180")} />
       </button>
 
       <div
@@ -87,49 +131,13 @@ export function ProductsMenu({ label, href, allProductsLabel, groups }: Products
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <Container className="py-6 xl:py-10">
-          <Link href={href} className="text-base font-medium text-olive hover:text-ink">
-            {allProductsLabel}
-          </Link>
-          {groups.length === 1 ? (
-            <ul className="mt-5 grid grid-cols-3 gap-6 xl:gap-10">
-              {groups[0]!.products.map((product) => (
-                <li key={product.href} className="border-t border-line pt-4">
-                  <Link
-                    href={product.href}
-                    className="font-serif text-xl text-ink transition-colors hover:text-olive"
-                  >
-                    {product.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="mt-5 grid grid-cols-3 gap-6 xl:gap-10">
-              {groups.map((group) => (
-                <div key={group.href}>
-                  <Link
-                    href={group.href}
-                    className="font-serif text-xl text-ink transition-colors hover:text-olive"
-                  >
-                    {group.label}
-                  </Link>
-                  <ul className="mt-4 space-y-2.5 border-t border-line pt-4">
-                    {group.products.map((product) => (
-                      <li key={product.href}>
-                        <Link
-                          href={product.href}
-                          className="text-[0.9375rem] leading-snug text-muted-strong transition-colors hover:text-ink"
-                        >
-                          {product.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          )}
+        <Container className="py-6 xl:py-8">
+          <ProductTiles
+            products={products}
+            className="grid grid-cols-6 gap-4 xl:gap-6"
+            imageClassName="aspect-[4/5]"
+            sizes="(min-width: 1344px) 380px, 29vw"
+          />
         </Container>
       </div>
     </li>

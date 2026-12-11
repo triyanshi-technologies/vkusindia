@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { EnquiryForm } from "@/components/forms/enquiry-form";
@@ -74,7 +73,6 @@ export default async function ProductPage({ params }: Props) {
   // The carousel takes the whole category, so no artificial cap.
   const related = await getRelatedProducts(lang, product.category, product.slug, Infinity);
 
-  const productsHref = href(lang, "/products");
   const productHref = href(lang, `/products/${product.slug}`);
   const [primaryPhone] = company.phones;
 
@@ -86,8 +84,6 @@ export default async function ProductPage({ params }: Props) {
             label={dict.nav.breadcrumbs}
             items={[
               { label: dict.nav.home, href: href(lang) },
-              { label: dict.nav.products, href: productsHref },
-              { label: product.categoryName, href: `${productsHref}#${product.category}` },
               { label: product.name, href: productHref },
             ]}
           />
@@ -102,12 +98,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             <div className="lg:col-span-7">
-              <Link
-                href={`${productsHref}#${product.category}`}
-                className="eyebrow transition-colors hover:text-olive"
-              >
-                {product.categoryName}
-              </Link>
+              <p className="eyebrow">{product.categoryName}</p>
               <h1 className="mt-4 font-serif text-[2.25rem] leading-[1.1] tracking-tight text-ink sm:text-5xl">
                 {product.name}
               </h1>

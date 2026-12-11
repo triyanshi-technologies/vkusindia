@@ -80,7 +80,7 @@ export default async function SubmittedPage({ params }: PageProps<"/[lang]/submi
           {dict.common.backHome}
         </Link>
         <Link
-          href={href(lang, "/products")}
+          href={`${href(lang)}#products`}
           className={buttonClass({ variant: "outline", size: "lg" })}
         >
           {dict.common.viewCatalogue}

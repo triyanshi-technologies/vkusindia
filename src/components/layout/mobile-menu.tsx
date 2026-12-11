@@ -14,16 +14,16 @@ import {
 } from "@/components/ui/icons";
 
 import { NavLink } from "./nav-link";
-import type { ProductGroup } from "./products-menu";
+import { ProductTiles, type MenuProduct } from "./products-menu";
 
 interface MobileMenuProps {
   items: { href: string; label: string; exact?: boolean }[];
-  /** The nav item rendered as an accordion of `productGroups`. */
+  /** The nav item rendered as an accordion of product tiles. */
   productsHref: string;
-  productGroups: ProductGroup[];
+  products: MenuProduct[];
   contact: { phone: string; phoneHref: string; email: string; whatsappHref: string };
   cta: { href: string; label: string };
-  labels: { open: string; close: string; nav: string; allProducts: string };
+  labels: { open: string; close: string; nav: string };
   /** Rendered inside the panel (e.g. the language switcher). */
   children?: ReactNode;
 }
@@ -34,7 +34,7 @@ const topLinkClass =
 export function MobileMenu({
   items,
   productsHref,
-  productGroups,
+  products,
   contact,
   cta,
   labels,
@@ -107,45 +107,13 @@ export function MobileMenu({
                         {item.label}
                         <IconChevronDown className="text-xl transition-transform duration-200 group-open:rotate-180" />
                       </summary>
-                      <div className="space-y-5 pb-5">
-                        <Link
-                          href={productsHref}
-                          className="block text-[1.0625rem] font-medium text-olive"
-                        >
-                          {labels.allProducts}
-                        </Link>
-                        {productGroups.length === 1 ? (
-                          <ul className="space-y-3 border-l border-line pl-4">
-                            {productGroups[0]!.products.map((product) => (
-                              <li key={product.href}>
-                                <Link href={product.href} className="font-serif text-lg text-ink">
-                                  {product.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          productGroups.map((group) => (
-                            <div key={group.href}>
-                              <Link href={group.href} className="font-serif text-lg text-ink">
-                                {group.label}
-                              </Link>
-                              <ul className="mt-2 space-y-2 border-l border-line pl-4">
-                                {group.products.map((product) => (
-                                  <li key={product.href}>
-                                    <Link
-                                      href={product.href}
-                                      className="text-[0.9375rem] text-muted-strong"
-                                    >
-                                      {product.label}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))
-                        )}
-                      </div>
+                      <ProductTiles
+                        products={products}
+                        className="grid grid-cols-2 gap-x-3 gap-y-5 pb-6 sm:grid-cols-3 sm:gap-x-4"
+                        imageClassName="aspect-square"
+                        sizes="(min-width: 640px) 45vw, 68vw"
+                        eager={open}
+                      />
                     </details>
                   ) : (
                     <NavLink href={item.href} exact={item.exact} className={topLinkClass}>

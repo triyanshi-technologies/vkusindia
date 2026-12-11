@@ -7,7 +7,7 @@ import { IconChevronDown } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 import { NavLink } from "./nav-link";
-import { ProductsMenu, type ProductGroup } from "./products-menu";
+import { ProductsMenu, type MenuProduct } from "./products-menu";
 
 export interface NavItem {
   href: string;
@@ -17,9 +17,10 @@ export interface NavItem {
 
 interface DesktopNavProps {
   items: NavItem[];
+  /** The item that opens the product tiles instead of linking; it never moves into "More". */
   productsHref: string;
-  productGroups: ProductGroup[];
-  labels: { nav: string; more: string; allProducts: string };
+  products: MenuProduct[];
+  labels: { nav: string; more: string };
 }
 
 const itemClass =
@@ -32,7 +33,7 @@ const isActive = (pathname: string, { href, exact }: NavItem) =>
  * Desktop bar (lg+). Items that don't fit the space left between the logo and the actions
  * move, from the end, into a "More" dropdown. Until measured, overflow is clipped, never overlapping.
  */
-export function DesktopNav({ items, productsHref, productGroups, labels }: DesktopNavProps) {
+export function DesktopNav({ items, productsHref, products, labels }: DesktopNavProps) {
   const navRef = useRef<HTMLElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(items.length);
@@ -52,7 +53,8 @@ export function DesktopNav({ items, productsHref, productGroups, labels }: Deskt
       if (used > available) {
         while (count > 0 && used + more > available) used -= widths[--count]!;
       }
-      setVisible(count);
+      // "Products" has no page of its own, so it always stays in the bar.
+      setVisible(Math.max(count, items.findIndex((item) => item.href === productsHref) + 1));
     };
 
     fit();
@@ -60,7 +62,7 @@ export function DesktopNav({ items, productsHref, productGroups, labels }: Deskt
     observer.observe(nav);
     observer.observe(measure);
     return () => observer.disconnect();
-  }, [items]);
+  }, [items, productsHref]);
 
   const shown = items.slice(0, visible);
   const overflow = items.slice(visible);
@@ -74,8 +76,7 @@ export function DesktopNav({ items, productsHref, productGroups, labels }: Deskt
               key={item.href}
               label={item.label}
               href={item.href}
-              allProductsLabel={labels.allProducts}
-              groups={productGroups}
+              products={products}
             />
           ) : (
             <li key={item.href} className="flex h-full items-center">

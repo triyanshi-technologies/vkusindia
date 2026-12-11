@@ -41,7 +41,7 @@ export function Hero({ locale, dict, productCount, inset }: HeroProps) {
           <p className="mt-7 max-w-xl text-lg text-muted-strong min-[769px]:max-lg:mx-auto">{heroLead[locale]}</p>
 
           <div className="mt-9 flex flex-wrap gap-3 min-[769px]:max-lg:justify-center">
-            <Link href={href(locale, "/products")} className={buttonClass({ size: "lg" })}>
+            <Link href="#products" className={buttonClass({ size: "lg" })}>
               {dict.common.viewCatalogue}
               <IconArrowRight className={buttonArrowClass} />
             </Link>

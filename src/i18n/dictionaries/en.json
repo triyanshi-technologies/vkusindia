@@ -10,10 +10,6 @@
       "title": "About the company",
       "description": "VKUS India connects producers and buyers across continents: sourcing in India, quality to global standards, logistics and documentation for cross-border trade."
     },
-    "products": {
-      "title": "Product catalogue",
-      "description": "Sun-dried and roasted cubes, granules, roasted and instant powder, and liquid chicory extract from India. Specifications and an enquiry form for every product."
-    },
     "contact": {
       "title": "Contacts",
       "description": "Offices in Moscow and Rajkot. Phone and WhatsApp +91 98250 77622, email info@vkusindia.com. Send a product enquiry or message."
@@ -53,7 +49,6 @@
     "skipToContent": "Skip to content",
     "primary": "Main navigation",
     "breadcrumbs": "Breadcrumbs",
-    "allProducts": "All products",
     "more": "More",
     "language": "Language",
     "switchTo": "Switch to {language}"
@@ -74,7 +69,6 @@
     "yandexMaps": "Yandex Maps",
     "googleMaps": "Google Maps",
     "backHome": "Back to home",
-    "productCount": { "one": "product", "other": "products" },
     "whatsappGreeting": "Hello! I am interested in: {product}"
   },
   "topBar": {
@@ -133,12 +127,6 @@
     "rangeTitle": "Our range includes",
     "teamTitle": "Contact persons",
     "legalTitle": "Company details"
-  },
-  "products": {
-    "eyebrow": "Catalogue",
-    "title": "Products from India",
-    "intro": "Sun-dried and roasted cubes, granules, roasted and instant powder, and liquid chicory extract. Open any product for its description and send an enquiry for the volume you need.",
-    "jumpTo": "Categories"
   },
   "product": {
     "category": "Category",

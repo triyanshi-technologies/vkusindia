@@ -27,7 +27,7 @@ const LEGACY_PAGES: Record<string, string> = {
 export function resolveLegacyPath(pathname: string, search: URLSearchParams): string | null {
   if ((pathname === "/products" || pathname === "/products.php") && search.has("prid")) {
     const slug = LEGACY_PRODUCT_IDS[search.get("prid") ?? ""];
-    return slug ? `/products/${slug}` : "/products";
+    return slug ? `/products/${slug}` : "/";
   }
   return LEGACY_PAGES[pathname] ?? null;
 }
