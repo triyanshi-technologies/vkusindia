@@ -37,6 +37,8 @@ export const CERTIFICATES_TAG = "certificates";
 
 const EXCERPT_LENGTH = 160;
 const categoryById = new Map(categories.map((c) => [c.id, c]));
+/** Always listed first, whatever the Studio order; the rest keep the Studio order. */
+const PINNED_SLUG = "instant-chicory-powder";
 
 /** The single Sanity request - cached until a publish webhook invalidates it. */
 async function fetchProducts(): Promise<ProductRow[]> {
@@ -46,7 +48,9 @@ async function fetchProducts(): Promise<ProductRow[]> {
 
   const rows = await sanityClient.fetch<ProductRow[]>(PRODUCTS_QUERY);
   // Ignore documents whose category isn't one the site knows about.
-  return rows.filter((row) => categoryById.has(row.category));
+  return rows
+    .filter((row) => categoryById.has(row.category))
+    .sort((a, b) => Number(b.slug === PINNED_SLUG) - Number(a.slug === PINNED_SLUG));
 }
 
 async function fetchCertificates(): Promise<CertificateRow[]> {

@@ -30,14 +30,10 @@ interface PrivateLabelCopy {
   whyEyebrow: string;
   whyTitle: string;
   why: { title: string; text: string; link?: { label: string; path: string } }[];
-  /** Hero badges: the product count comes from the CMS. */
-  facts: {
-    products: (count: number) => string;
-    roasting: { value: string; label: string };
-    offices: { value: string; label: string };
-  };
   /** Label printed on the packaging illustrations. */
   brandLabel: string;
+  heroProductAlt: string;
+  heroPackAlt: string;
   packagingBadges: Partial<Record<PackagingId, string[]>>;
   coaChecks: string[];
   registrations: string[];
@@ -128,15 +124,9 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Контакты", path: "/contact" },
       },
     ],
-    facts: {
-      products: (count) => {
-        const form = new Intl.PluralRules("ru").select(count);
-        return `${form === "one" ? "продукт" : form === "few" ? "продукта" : "продуктов"} в ассортименте`;
-      },
-      roasting: { value: "140 ± 5 °C", label: "температура обжарки" },
-      offices: { value: "Раджкот · Москва", label: "офисы в Индии и России" },
-    },
     brandLabel: "Ваша марка",
+    heroProductAlt: "Растворимый цикорий высыпается из стеклянной банки",
+    heroPackAlt: "Крафт-пакет без маркировки рядом с чашкой",
     packagingBadges: { bulk: ["Порошок 25 кг", "Кубики 35 кг"] },
     coaChecks: ["Редуцирующие сахара", "Цвет", "Экстрактивные вещества", "Влажность", "Ситовый анализ"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
@@ -228,12 +218,9 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Contacts", path: "/contact" },
       },
     ],
-    facts: {
-      products: (count) => `${count === 1 ? "product" : "products"} in the range`,
-      roasting: { value: "140 ± 5 °C", label: "roasting temperature" },
-      offices: { value: "Rajkot · Moscow", label: "offices in India and Russia" },
-    },
     brandLabel: "Your brand",
+    heroProductAlt: "Instant chicory powder spilling from a glass jar",
+    heroPackAlt: "Plain kraft stand-up pouch beside a cup",
     packagingBadges: { bulk: ["Powder 25 kg", "Cubes 35 kg"] },
     coaChecks: ["Reducing sugars", "Colour", "Extractable matter", "Moisture", "Sieve test"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],

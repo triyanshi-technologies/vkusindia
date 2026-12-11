@@ -48,7 +48,6 @@ export default async function PrivateLabelPage({ params }: PageProps<"/[lang]/pr
           { label: dict.nav.privateLabel, href: href(lang, "/private-label") },
         ]}
         crumbsLabel={dict.nav.breadcrumbs}
-        productCount={products.length}
       />
 
       {products.length > 0 && (

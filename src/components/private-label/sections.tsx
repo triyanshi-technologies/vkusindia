@@ -22,27 +22,11 @@ function Photo({ locale, id, sizes, preload }: { locale: Locale; id: ProcessChap
   return <Image src={processPhotos[id]} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" />;
 }
 
-function Fact({ value, label, className }: { value: string; label: string; className: string }) {
-  return (
-    <li className={`absolute max-w-[60%] rounded-2xl bg-paper px-4 py-3 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.5)] sm:px-5 ${className}`}>
-      <p className="font-serif text-lg leading-tight text-ink sm:text-xl">{value}</p>
-      <p className="mt-0.5 text-xs text-muted-strong sm:text-[0.8125rem]">{label}</p>
-    </li>
-  );
-}
+const HERO_PRODUCT = "/images/private-label/hero-product.webp";
+const HERO_PACK = "/images/private-label/hero-pack.webp";
 
-/** Dark page header: copy on the left, photo collage with fact badges on the right (below on phones). */
-export function PrivateLabelHero({
-  locale,
-  crumbs,
-  crumbsLabel,
-  productCount,
-}: {
-  locale: Locale;
-  crumbs: Crumb[];
-  crumbsLabel: string;
-  productCount: number;
-}) {
+/** Dark page header: copy on the left, three-photo collage (flower, instant powder, plain pack) on the right (below on phones). */
+export function PrivateLabelHero({ locale, crumbs, crumbsLabel }: { locale: Locale; crumbs: Crumb[]; crumbsLabel: string }) {
   const t = privateLabel[locale];
   return (
     <header className="overflow-hidden bg-surface-dark">
@@ -63,15 +47,11 @@ export function PrivateLabelHero({
                 <Photo locale={locale} id="field" sizes="(min-width: 1024px) 40vw, 80vw" preload />
               </div>
               <div className="absolute right-0 bottom-0 aspect-square w-[46%] overflow-hidden rounded-3xl ring-[6px] ring-surface-dark">
-                <Photo locale={locale} id="roasting" sizes="(min-width: 1024px) 24vw, 46vw" />
+                <Image src={HERO_PRODUCT} alt={t.heroProductAlt} fill sizes="(min-width: 1024px) 24vw, 46vw" className="object-cover" />
               </div>
-              <ul>
-                {productCount > 0 && (
-                  <Fact value={String(productCount)} label={t.facts.products(productCount)} className="top-[6%] right-0" />
-                )}
-                <Fact {...t.facts.roasting} className="top-[46%] left-[52%] -translate-x-full" />
-                <Fact {...t.facts.offices} className="bottom-[2%] left-0" />
-              </ul>
+              <div className="reveal-pop absolute bottom-0 left-[6%] aspect-square w-[36%] overflow-hidden rounded-3xl ring-[6px] ring-surface-dark [--reveal-i:1]">
+                <Image src={HERO_PACK} alt={t.heroPackAlt} fill sizes="(min-width: 1024px) 19vw, 36vw" className="object-cover" />
+              </div>
             </div>
           </div>
         </Container>
