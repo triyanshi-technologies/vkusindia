@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { ContactBand } from "@/components/sections/contact-band";
 import { ChicoryProcess } from "@/components/home/chicory-process";
+import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
 import { PhotoMosaic } from "@/components/home/photo-mosaic";
 import { Principles } from "@/components/sections/principles";
@@ -75,6 +76,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <Principles locale={lang} eyebrow={t.approachEyebrow} title={t.approachTitle} />
       <ProcessSteps eyebrow={t.processEyebrow} title={t.processTitle} steps={t.processSteps} />
+      <Faq locale={lang} enquireLabel={dict.common.enquire} />
       <ContactBand locale={lang} dict={dict} />
     </>
   );
