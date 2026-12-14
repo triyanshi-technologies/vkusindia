@@ -11,7 +11,6 @@ import {
   PrivateLabelSteps,
   PrivateLabelWhy,
 } from "@/components/private-label/sections";
-import { ProductCard, ProductGrid } from "@/components/product/product-card";
 import { ContactBand } from "@/components/sections/contact-band";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -51,30 +50,9 @@ export default async function PrivateLabelPage({ params }: PageProps<"/[lang]/pr
         crumbsLabel={dict.nav.breadcrumbs}
       />
 
-      {products.length > 0 && (
-        <section aria-labelledby="pl-products-title" className="section-y">
-          <Container>
-            <SectionHeading eyebrow={t.productsEyebrow} title={t.productsTitle} id="pl-products-title">
-              <p>{t.productsText}</p>
-            </SectionHeading>
-            <ProductGrid className="mt-12">
-              {products.map((product) => (
-                <ProductCard
-                  key={product.slug}
-                  product={product}
-                  href={href(lang, `/products/${product.slug}`)}
-                  detailsLabel={dict.common.details}
-                  variantsLabel={dict.common.hasVariants}
-                />
-              ))}
-            </ProductGrid>
-          </Container>
-        </section>
-      )}
-
       <PrivateLabelSteps locale={lang} />
-      <PrivateLabelPackaging locale={lang} />
       <PrivateLabelWhy locale={lang} />
+      <PrivateLabelPackaging locale={lang} />
 
       <section aria-labelledby="pl-form-title" className="section-y">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
