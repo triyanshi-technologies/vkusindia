@@ -17,9 +17,6 @@ interface PrivateLabelCopy {
   title: string;
   intro: string;
   cta: string;
-  productsEyebrow: string;
-  productsTitle: string;
-  productsText: string;
   stepsEyebrow: string;
   stepsTitle: string;
   steps: { title: string; text: string; photo: string; alt: string }[];
@@ -61,9 +58,6 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     intro:
       "Поставляем весь ассортимент цикория из Индии для выпуска под вашей торговой маркой: от кубиков и порошка до жидкого экстракта. Расскажите о продукте и упаковке - мы подготовим предложение.",
     cta: "Обсудить проект",
-    productsEyebrow: "Ассортимент",
-    productsTitle: "Что можно выпустить под вашей маркой",
-    productsText: "Для выпуска под вашей маркой доступна вся продукция из нашего каталога.",
     stepsEyebrow: "Как мы работаем",
     stepsTitle: "От запроса до отгрузки",
     steps: [
@@ -155,9 +149,6 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     intro:
       "We supply our full range of Indian chicory for release under your own brand: from cubes and powder to liquid extract. Tell us about your product and packaging - we will prepare an offer.",
     cta: "Discuss your project",
-    productsEyebrow: "Range",
-    productsTitle: "What you can sell under your brand",
-    productsText: "Every product in our catalogue is available for private label.",
     stepsEyebrow: "How it works",
     stepsTitle: "From enquiry to dispatch",
     steps: [
