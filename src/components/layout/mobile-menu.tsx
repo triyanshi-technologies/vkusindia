@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 
 import { Container } from "@/components/ui/container";
 import { buttonClass } from "@/components/ui/button";
@@ -24,8 +24,6 @@ interface MobileMenuProps {
   contact: { phone: string; phoneHref: string; email: string; whatsappHref: string };
   cta: { href: string; label: string };
   labels: { open: string; close: string; nav: string };
-  /** Rendered inside the panel (e.g. the language switcher). */
-  children?: ReactNode;
 }
 
 const topLinkClass =
@@ -38,7 +36,6 @@ export function MobileMenu({
   contact,
   cta,
   labels,
-  children,
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const [panelTop, setPanelTop] = useState(0);
@@ -145,12 +142,9 @@ export function MobileMenu({
             >
               <IconWhatsApp className="text-olive" /> WhatsApp
             </a>
-            <div className="flex items-center justify-between gap-4 pt-4">
-              {children}
-              <Link href={cta.href} className={buttonClass({ className: "flex-1" })}>
-                {cta.label}
-              </Link>
-            </div>
+            <Link href={cta.href} className={buttonClass({ className: "mt-4 w-full" })}>
+              {cta.label}
+            </Link>
           </div>
         </Container>
       </div>

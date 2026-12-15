@@ -71,7 +71,8 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
 
           {/* Never shrinks: the nav gives up space (into "More") instead of overlapping these. */}
           <div className="ml-auto flex shrink-0 items-center gap-3">
-            <LanguageSwitcher locale={locale} {...switcherLabels} className="hidden lg:grid" />
+            {/* Always in the bar, also next to the mobile menu button. */}
+            <LanguageSwitcher locale={locale} {...switcherLabels} />
             <div className="hidden lg:block">
               <Link href={enquireHref} className={buttonClass()}>
                 {dict.common.enquire}
@@ -94,9 +95,7 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 close: dict.nav.closeMenu,
                 nav: dict.nav.primary,
               }}
-            >
-              <LanguageSwitcher locale={locale} {...switcherLabels} className="lg:hidden" />
-            </MobileMenu>
+            />
           </div>
         </Container>
       </header>

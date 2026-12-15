@@ -156,7 +156,7 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
         imageAlt: "Поддон с коробками перед погрузкой в грузовик",
         notes: [
           "Лабораторный анализ (COA): редуцирующие сахара, цвет, экстрактивные вещества, влажность, ситовый анализ",
-          "Упаковка в мешки HDPE 300 мкм: порошок 25 кг, кубики 35 кг",
+          "Упаковка в мешки HDPE 300 мкм: порошок 20 кг, кубики 35 кг",
           "Оформление документов и отгрузка покупателю в России и за рубежом",
         ],
         facts: [],
@@ -292,7 +292,7 @@ export const chicoryProcess: Localized<ChicoryProcessCopy> = {
         imageAlt: "Pallet of cartons ready to be loaded into a truck",
         notes: [
           "Lab analysis (COA): reducing sugars, colour, extractable matter, moisture, sieve test",
-          "Packed in 300-micron HDPE bags: powder 25 kg, cubes 35 kg",
+          "Packed in 300-micron HDPE bags: powder 20 kg, cubes 35 kg",
           "Documentation and dispatch to buyers, domestic and international",
         ],
         facts: [],
