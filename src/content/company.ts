@@ -40,11 +40,7 @@ export const company = {
     {
       country: RUSSIA,
       members: [
-        {
-          name: { ru: "Елена Ульянова", en: "Elena Ulyanova" } satisfies Localized,
-          role: { ru: "Директор", en: "Director" } satisfies Localized,
-        },
-        { name: { ru: "Алагаппан", en: "Alagappan" } satisfies Localized },
+        { name: { ru: "Елена", en: "Elena" } satisfies Localized },
       ],
     },
     {
