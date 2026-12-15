@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 
 /**
  * DEMO: the retail formats are placeholders until the team confirms which packs they offer.
- * Only `bulk` (300-micron HDPE, powder 25 kg / cubes 35 kg) is confirmed by the process data.
+ * Only `bulk` (300-micron HDPE, powder 20 kg / cubes 35 kg) is confirmed by the process data.
  */
 export const PACKAGING_IDS = ["pouch", "jar", "carton", "bulk"] as const;
 export type PackagingId = (typeof PACKAGING_IDS)[number];
@@ -93,7 +93,7 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
       pouch: { title: "Дой-пак", text: "Пакет с зип-замком для молотого и растворимого цикория." },
       jar: { title: "Банка", text: "Стеклянная или жестяная банка для растворимого цикория." },
       carton: { title: "Картонная коробка", text: "Коробка с внутренним пакетом для розничной продажи." },
-      bulk: { title: "Мешки HDPE", text: "Мешки HDPE 300 мкм: порошок 25 кг, кубики 35 кг." },
+      bulk: { title: "Мешки HDPE", text: "Мешки HDPE 300 мкм: порошок 20 кг, кубики 35 кг." },
     },
     whyEyebrow: "Почему мы",
     whyTitle: "Почему «Вкусы Индии»",
@@ -121,7 +121,7 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     brandLabel: "Ваша марка",
     heroProductAlt: "Растворимый цикорий высыпается из стеклянной банки",
     heroPackAlt: "Крафт-пакет без маркировки рядом с чашкой",
-    packagingBadges: { bulk: ["Порошок 25 кг", "Кубики 35 кг"] },
+    packagingBadges: { bulk: ["Порошок 20 кг", "Кубики 35 кг"] },
     coaChecks: ["Редуцирующие сахара", "Цвет", "Экстрактивные вещества", "Влажность", "Ситовый анализ"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
     offices: [
@@ -184,7 +184,7 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
       pouch: { title: "Stand-up pouch", text: "Zip-lock pouch for ground and instant chicory." },
       jar: { title: "Jar", text: "Glass or tin jar for instant chicory." },
       carton: { title: "Carton box", text: "Box with an inner bag for retail sale." },
-      bulk: { title: "HDPE bags", text: "300-micron HDPE bags: powder 25 kg, cubes 35 kg." },
+      bulk: { title: "HDPE bags", text: "300-micron HDPE bags: powder 20 kg, cubes 35 kg." },
     },
     whyEyebrow: "Why us",
     whyTitle: "Why VKUS India",
@@ -212,7 +212,7 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     brandLabel: "Your brand",
     heroProductAlt: "Instant chicory powder spilling from a glass jar",
     heroPackAlt: "Plain kraft stand-up pouch beside a cup",
-    packagingBadges: { bulk: ["Powder 25 kg", "Cubes 35 kg"] },
+    packagingBadges: { bulk: ["Powder 20 kg", "Cubes 35 kg"] },
     coaChecks: ["Reducing sugars", "Colour", "Extractable matter", "Moisture", "Sieve test"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
     offices: [

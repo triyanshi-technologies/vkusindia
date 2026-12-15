@@ -6,6 +6,7 @@ import { chicoryProcess, processPhotos, type ProcessChapterId } from "@/content/
 import { PACKAGING_IDS, privateLabel } from "@/content/private-label";
 import type { Locale } from "@/i18n/config";
 import { href } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 import { buttonClass } from "@/components/ui/button";
 import { Breadcrumbs, type Crumb } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
@@ -103,10 +104,10 @@ export function PrivateLabelSteps({ locale }: { locale: Locale }) {
 export function PrivateLabelPackaging({ locale }: { locale: Locale }) {
   const t = privateLabel[locale];
   return (
-    <section aria-labelledby="pl-packaging-title" className="section-y bg-mist">
+    <section aria-labelledby="pl-packaging-title" className="section-y bg-surface-dark">
       <Reveal>
         <Container>
-          <SectionHeading eyebrow={t.packagingEyebrow} title={t.packagingTitle} id="pl-packaging-title" className="reveal">
+          <SectionHeading eyebrow={t.packagingEyebrow} title={t.packagingTitle} id="pl-packaging-title" tone="dark" className="reveal">
             <p>{t.packagingText}</p>
           </SectionHeading>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4">
@@ -141,24 +142,28 @@ export function PrivateLabelPackaging({ locale }: { locale: Locale }) {
   );
 }
 
-const tileClass = "reveal flex min-w-0 flex-col rounded-3xl border border-paper/10 bg-paper/5 p-7 lg:p-9";
+const tileClass = "reveal flex min-w-0 flex-col rounded-3xl border border-line bg-paper p-7 lg:p-9";
 
 /** "Why us" as four visual tiles: photo, COA checks, registrations, office route. */
 export function PrivateLabelWhy({ locale }: { locale: Locale }) {
   const t = privateLabel[locale];
   const [control, lab, exporter, offices] = t.why;
 
-  const heading = (item: (typeof t.why)[number], index: number) => (
+  // `onPhoto`: the first tile sits on a darkened photo, so it keeps light text.
+  const heading = (item: (typeof t.why)[number], index: number, onPhoto = false) => (
     <>
-      <span className="font-serif text-lg text-leaf tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-      <h3 className="mt-2 font-serif text-2xl leading-snug">{item.title}</h3>
+      <span className={cn("font-serif text-lg tabular-nums", onPhoto ? "text-leaf" : "text-olive")}>{String(index + 1).padStart(2, "0")}</span>
+      <h3 className={cn("mt-2 font-serif text-2xl leading-snug", onPhoto ? "text-paper" : "text-ink")}>{item.title}</h3>
     </>
   );
-  const more = (item: (typeof t.why)[number]): ReactNode =>
+  const more = (item: (typeof t.why)[number], onPhoto = false): ReactNode =>
     item.link && (
       <Link
         href={href(locale, item.link.path)}
-        className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-[0.9375rem] font-medium text-leaf transition-colors hover:text-paper"
+        className={cn(
+          "mt-auto inline-flex items-center gap-2 self-start pt-6 text-[0.9375rem] font-medium transition-colors",
+          onPhoto ? "text-leaf hover:text-paper" : "text-olive hover:text-ink",
+        )}
       >
         {item.link.label}
         <IconArrowRight className="size-4" />
@@ -166,19 +171,19 @@ export function PrivateLabelWhy({ locale }: { locale: Locale }) {
     );
 
   return (
-    <section aria-labelledby="pl-why-title" className="section-y bg-surface-dark text-paper">
+    <section aria-labelledby="pl-why-title" className="section-y bg-mist">
       <Reveal>
         <Container>
-          <SectionHeading eyebrow={t.whyEyebrow} title={t.whyTitle} id="pl-why-title" tone="dark" className="reveal" />
+          <SectionHeading eyebrow={t.whyEyebrow} title={t.whyTitle} id="pl-why-title" className="reveal" />
           <ul className="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
             {control && (
               <li className="reveal relative flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl p-7 lg:p-9" style={stagger(0)}>
                 <Photo locale={locale} id="drying" sizes="(min-width: 768px) 45vw, 90vw" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/10" />
                 <div className="relative flex flex-col">
-                  {heading(control, 0)}
+                  {heading(control, 0, true)}
                   <p className="mt-3 text-paper/80">{control.text}</p>
-                  {more(control)}
+                  {more(control, true)}
                 </div>
               </li>
             )}
@@ -186,12 +191,12 @@ export function PrivateLabelWhy({ locale }: { locale: Locale }) {
             {lab && (
               <li className={tileClass} style={stagger(1)}>
                 {heading(lab, 1)}
-                <p className="mt-3 text-paper/70">{lab.text}</p>
+                <p className="mt-3 text-muted-strong">{lab.text}</p>
                 <ul aria-hidden="true" className="mt-6 flex flex-wrap gap-2.5">
                   <li className="rounded-full bg-leaf px-4 py-2 text-sm font-semibold text-ink">COA</li>
                   {t.coaChecks.map((check) => (
-                    <li key={check} className="flex items-center gap-2 rounded-full border border-paper/15 px-4 py-2 text-sm text-paper/85">
-                      <IconCheck className="size-4 text-leaf" />
+                    <li key={check} className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink">
+                      <IconCheck className="size-4 text-olive" />
                       {check}
                     </li>
                   ))}
@@ -202,12 +207,12 @@ export function PrivateLabelWhy({ locale }: { locale: Locale }) {
             {exporter && (
               <li className={tileClass} style={stagger(0)}>
                 {heading(exporter, 2)}
-                <p className="mt-3 text-paper/70">{exporter.text}</p>
+                <p className="mt-3 text-muted-strong">{exporter.text}</p>
                 <ul aria-hidden="true" className="mt-6 grid grid-cols-2 gap-3">
                   {t.registrations.map((code) => (
-                    <li key={code} className="flex items-center gap-3 rounded-2xl bg-paper/10 px-4 py-3.5">
-                      <IconCertificate className="size-5 shrink-0 text-leaf" />
-                      <span className="font-serif text-lg leading-tight">{code}</span>
+                    <li key={code} className="flex items-center gap-3 rounded-2xl bg-mist px-4 py-3.5">
+                      <IconCertificate className="size-5 shrink-0 text-olive" />
+                      <span className="font-serif text-lg leading-tight text-ink">{code}</span>
                     </li>
                   ))}
                 </ul>
@@ -218,13 +223,13 @@ export function PrivateLabelWhy({ locale }: { locale: Locale }) {
             {offices && (
               <li className={tileClass} style={stagger(1)}>
                 {heading(offices, 3)}
-                <p className="mt-3 text-paper/70">{offices.text}</p>
+                <p className="mt-3 text-muted-strong">{offices.text}</p>
                 <div aria-hidden="true" className="mt-8 flex items-center gap-3">
                   {t.offices.map((office, index) => (
                     <div key={office.city} className={index ? "order-3 text-right" : "order-1"}>
                       <span className="mb-2 inline-block size-3 rounded-full bg-leaf ring-4 ring-leaf/25" />
-                      <p className="font-serif text-xl leading-tight">{office.city}</p>
-                      <p className="text-sm text-paper/60">{office.country}</p>
+                      <p className="font-serif text-xl leading-tight text-ink">{office.city}</p>
+                      <p className="text-sm text-muted-strong">{office.country}</p>
                     </div>
                   ))}
                   <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="order-2 h-14 w-0 flex-1">

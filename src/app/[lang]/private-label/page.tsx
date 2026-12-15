@@ -50,8 +50,8 @@ export default async function PrivateLabelPage({ params }: PageProps<"/[lang]/pr
       />
 
       <PrivateLabelSteps locale={lang} />
-      <PrivateLabelWhy locale={lang} />
       <PrivateLabelPackaging locale={lang} />
+      <PrivateLabelWhy locale={lang} />
 
       <section aria-labelledby="pl-form-title" className="section-y">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
