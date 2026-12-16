@@ -50,7 +50,7 @@ export default async function PrivateLabelPage({ params }: PageProps<"/[lang]/pr
       />
 
       <PrivateLabelSteps locale={lang} />
-      <PrivateLabelPackaging locale={lang} />
+      <PrivateLabelPackaging locale={lang} enquireLabel={dict.common.enquire} />
       <PrivateLabelWhy locale={lang} />
 
       <section aria-labelledby="pl-form-title" className="section-y">

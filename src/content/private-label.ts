@@ -6,11 +6,13 @@ import type { Locale } from "@/i18n/config";
  */
 
 /**
- * DEMO: the retail formats are placeholders until the team confirms which packs they offer.
- * Only `bulk` (300-micron HDPE, powder 20 kg / cubes 35 kg) is confirmed by the process data.
+ * Packaging options offered in the enquiry form.
  */
 export const PACKAGING_IDS = ["pouch", "jar", "carton", "bulk"] as const;
 export type PackagingId = (typeof PACKAGING_IDS)[number];
+
+export type PackVariantId = "powder" | "granules" | "cubes" | "sachet" | "liquid";
+export type StandardId = "natural" | "caffeineFree" | "glutenFree" | "vegetarian";
 
 interface PrivateLabelCopy {
   eyebrow: string;
@@ -27,12 +29,14 @@ interface PrivateLabelCopy {
   whyEyebrow: string;
   whyTitle: string;
   why: { title: string; text: string; link?: { label: string; path: string } }[];
-  /** Label printed on the packaging illustrations. */
-  brandLabel: string;
+  packagingBannerAlt: string;
+  variantsTitle: string;
+  variants: { id: PackVariantId; label: string }[];
+  standardsTitle: string;
+  standards: { id: StandardId; label: string }[];
   heroRangeAlt: string;
   heroProductAlt: string;
   heroPackAlt: string;
-  packagingBadges: Partial<Record<PackagingId, string[]>>;
   coaChecks: string[];
   registrations: string[];
   offices: { city: string; country: string }[];
@@ -119,11 +123,25 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Контакты", path: "/contact" },
       },
     ],
-    brandLabel: "Ваша марка",
+    packagingBannerAlt: "Варианты упаковки под вашей маркой: пакеты, банки, саше и бочки для жидкого экстракта",
+    variantsTitle: "Наши варианты упаковки",
+    variants: [
+      { id: "powder", label: "Порошок" },
+      { id: "granules", label: "Гранулы" },
+      { id: "cubes", label: "Кубики" },
+      { id: "sachet", label: "Порционные саше" },
+      { id: "liquid", label: "Жидкий экстракт" },
+    ],
+    standardsTitle: "Стандарты качества продукции",
+    standards: [
+      { id: "natural", label: "Натуральное происхождение" },
+      { id: "caffeineFree", label: "Без кофеина" },
+      { id: "glutenFree", label: "Без глютена" },
+      { id: "vegetarian", label: "100% вегетарианский" },
+    ],
     heroRangeAlt: 'Пакет, банка и стеклянная банка с этикетками "Your Brand"',
     heroProductAlt: 'Синяя бочка с этикеткой "Your Brand - Liquid extract"',
     heroPackAlt: 'Оранжевый дой-пак с этикеткой "Your Brand"',
-    packagingBadges: { bulk: ["Порошок 20 кг", "Кубики 35 кг"] },
     coaChecks: ["Редуцирующие сахара", "Цвет", "Экстрактивные вещества", "Влажность", "Ситовый анализ"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
     offices: [
@@ -211,11 +229,25 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Contacts", path: "/contact" },
       },
     ],
-    brandLabel: "Your brand",
+    packagingBannerAlt: "Private label packaging options: pouches, tins, jars, sachets and liquid extract drums",
+    variantsTitle: "Our Packaging Variants",
+    variants: [
+      { id: "powder", label: "Powder" },
+      { id: "granules", label: "Granules" },
+      { id: "cubes", label: "Cubes" },
+      { id: "sachet", label: "Single Serve" },
+      { id: "liquid", label: "Liquid Extract" },
+    ],
+    standardsTitle: "Product Quality Standards",
+    standards: [
+      { id: "natural", label: "Naturally Sourced" },
+      { id: "caffeineFree", label: "Caffeine Free" },
+      { id: "glutenFree", label: "Gluten Free" },
+      { id: "vegetarian", label: "100% Vegetarian" },
+    ],
     heroRangeAlt: "Pouch, tin and glass jar with 'Your Brand' labels",
     heroProductAlt: "Blue drum labelled 'Your Brand - Liquid extract'",
     heroPackAlt: "Orange stand-up pouch with a 'Your Brand' label",
-    packagingBadges: { bulk: ["Powder 20 kg", "Cubes 35 kg"] },
     coaChecks: ["Reducing sugars", "Colour", "Extractable matter", "Moisture", "Sieve test"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
     offices: [
