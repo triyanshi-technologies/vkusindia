@@ -140,43 +140,6 @@ export const IconWheatOff = (p: IconProps) => (
   </Stroke>
 );
 
-/* Packaging variants: powder heap, granules, cube, single-serve stick, liquid drop. */
-export const IconPowder = (p: IconProps) => (
-  <Stroke {...p}>
-    <path d="M2.5 18.5h19M4 18.5c1.6-4.6 4.6-8 8-8s6.4 3.4 8 8" />
-    <path d="M9 14.5h.01M12 13h.01M15 14.5h.01M12 16h.01" />
-  </Stroke>
-);
-
-export const IconGranules = (p: IconProps) => (
-  <Stroke {...p}>
-    <circle cx="8" cy="9" r="3.2" />
-    <circle cx="16" cy="8" r="3" />
-    <circle cx="12" cy="16" r="3.4" />
-  </Stroke>
-);
-
-export const IconCube = (p: IconProps) => (
-  <Stroke {...p}>
-    <path d="m12 2.8 8.2 4.6v9.2L12 21.2l-8.2-4.6V7.4L12 2.8Z" />
-    <path d="m3.8 7.4 8.2 4.6 8.2-4.6M12 12v9.2" />
-  </Stroke>
-);
-
-export const IconSachet = (p: IconProps) => (
-  <Stroke {...p}>
-    <path d="m15.5 2.5 6 6-12 12a1.4 1.4 0 0 1-2 0l-4-4a1.4 1.4 0 0 1 0-2l12-12Z" />
-    <path d="m13.5 4.5 6 6M7 13l4 4" />
-  </Stroke>
-);
-
-export const IconDrop = (p: IconProps) => (
-  <Stroke {...p}>
-    <path d="M12 2.8s6.5 7 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 9.8 12 2.8 12 2.8Z" />
-    <path d="M9 15a3 3 0 0 0 2.5 2.8" />
-  </Stroke>
-);
-
 export const IconSun = (p: IconProps) => (
   <Stroke {...p}>
     <circle cx="12" cy="12" r="4" />

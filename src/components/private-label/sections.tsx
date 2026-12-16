@@ -1,34 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType, CSSProperties, ReactNode, SVGProps } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { chicoryProcess, processPhotos, type ProcessChapterId } from "@/content/chicory-process";
-import { privateLabel, type PackVariantId, type StandardId } from "@/content/private-label";
+import { privateLabel } from "@/content/private-label";
 import type { Locale } from "@/i18n/config";
 import { href } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { buttonClass } from "@/components/ui/button";
 import { Breadcrumbs, type Crumb } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
-import {
-  IconArrowRight,
-  IconCertificate,
-  IconCheck,
-  IconCube,
-  IconDrop,
-  IconGranules,
-  IconLeaf,
-  IconNoCaffeine,
-  IconPowder,
-  IconSachet,
-  IconSprout,
-  IconWheatOff,
-} from "@/components/ui/icons";
+import { IconArrowRight, IconCertificate, IconCheck } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-
-type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const stagger = (index: number) => ({ "--reveal-i": index }) as CSSProperties;
 
@@ -116,28 +101,9 @@ export function PrivateLabelSteps({ locale }: { locale: Locale }) {
   );
 }
 
-const BANNER = "/images/private-label/Banner_PLP_v2.webp";
+const BANNER = "/images/private-label/Banner_PLP_v3.webp";
 
-const variantIcons: Record<PackVariantId, Icon> = {
-  powder: IconPowder,
-  granules: IconGranules,
-  cubes: IconCube,
-  sachet: IconSachet,
-  liquid: IconDrop,
-};
-
-const standardIcons: Record<StandardId, Icon> = {
-  natural: IconSprout,
-  caffeineFree: IconNoCaffeine,
-  glutenFree: IconWheatOff,
-  vegetarian: IconLeaf,
-};
-
-/**
- * Packaging banner with a strip of variants, a CTA and quality badges. From xl the strip sits on the
- * banner's plain bottom band (the lowest ~23% of the image); on smaller screens that band is too short
- * to read, so the same strip follows the banner as a card.
- */
+/** Packaging banner; the whole image links to the enquiry form on this page. */
 export function PrivateLabelPackaging({ locale, enquireLabel }: { locale: Locale; enquireLabel: string }) {
   const t = privateLabel[locale];
   return (
@@ -147,72 +113,23 @@ export function PrivateLabelPackaging({ locale, enquireLabel }: { locale: Locale
           <SectionHeading eyebrow={t.packagingEyebrow} title={t.packagingTitle} id="pl-packaging-title" tone="dark" className="reveal">
             <p>{t.packagingText}</p>
           </SectionHeading>
-
-          {/* One rounded block: banner, then the strip as an attached footer. From xl the strip moves onto the banner's
-              plain bottom band as frosted glass (the labels in the image end at ~74.5% of its height). Below lg: stacked;
-              1024-1279: variants | badges side by side, CTA below. */}
-          <div className="reveal relative mt-12 overflow-hidden rounded-2xl bg-mist sm:rounded-3xl" style={stagger(1)}>
-            <div className="relative aspect-[7/3]">
-              <Image src={BANNER} alt={t.packagingBannerAlt} fill sizes="(min-width: 1344px) 1264px, 100vw" className="object-cover" />
-            </div>
-
-            <div className="flex flex-col items-center gap-6 border-t border-line px-3 py-6 sm:gap-7 sm:px-8 sm:py-8 lg:grid lg:grid-cols-2 lg:gap-x-8 xl:absolute xl:inset-x-[1.5%] xl:flex xl:flex-row xl:justify-between xl:gap-6 xl:top-[76%] xl:bottom-[2.5%] xl:rounded-2xl xl:border xl:border-paper/70 xl:bg-paper/45 xl:px-[2%] xl:py-0 xl:shadow-[0_12px_32px_-16px_rgb(34_34_34/0.45)] xl:backdrop-blur-md">
-              <StripGroup title={t.variantsTitle}>
-                <ul className="flex w-full flex-wrap justify-center gap-y-4 xl:flex-nowrap xl:divide-x xl:divide-ink/25">
-                  {t.variants.map(({ id, label }) => {
-                    const VariantIcon = variantIcons[id];
-                    return (
-                      <li key={id} className="flex w-1/3 min-w-0 flex-col items-center gap-1.5 px-0.5 text-center min-[360px]:w-1/5 sm:px-1 xl:w-auto xl:px-4">
-                        <VariantIcon className="size-7 text-ink sm:size-8 xl:size-7" />
-                        <span className={stripLabelClass}>{label}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </StripGroup>
-
-              <Link
-                href="#form"
-                className={buttonClass({ variant: "dark", className: "order-last w-full shrink-0 sm:w-auto lg:col-span-2 lg:justify-self-center xl:order-none" })}
-              >
-                {enquireLabel}
-                <IconArrowRight className="size-4" />
-              </Link>
-
-              <StripGroup title={t.standardsTitle}>
-                <ul className="grid w-full grid-cols-2 gap-y-4 sm:grid-cols-4">
-                  {t.standards.map(({ id, label }) => {
-                    const StandardIcon = standardIcons[id];
-                    return (
-                      <li key={id} className="flex min-w-0 flex-col items-center gap-1.5 px-1 text-center xl:px-2">
-                        <span className="grid size-10 place-items-center rounded-full border-2 border-olive text-olive sm:size-11 xl:size-10">
-                          <StandardIcon className="size-5" />
-                        </span>
-                        <span className={stripLabelClass}>{label}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </StripGroup>
-            </div>
-          </div>
+          <Link
+            href="#form"
+            aria-label={enquireLabel}
+            className="reveal relative mt-12 block aspect-[7/3] overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf sm:rounded-3xl"
+            style={stagger(1)}
+          >
+            <Image
+              src={BANNER}
+              alt={t.packagingBannerAlt}
+              fill
+              sizes="(min-width: 1344px) 1264px, 100vw"
+              className="object-cover"
+            />
+          </Link>
         </Container>
       </Reveal>
     </section>
-  );
-}
-
-const stripLabelClass = "max-w-[7.5rem] text-[0.6875rem] leading-tight font-semibold text-ink sm:text-sm lg:text-[0.8125rem]";
-
-/** Strip group: green title between two hairlines, items below. */
-function StripGroup({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="flex w-full max-w-2xl min-w-0 flex-col items-center gap-3 sm:gap-4 lg:max-w-none xl:w-auto xl:gap-1.5">
-      <p className="flex w-full items-center gap-3 text-center text-base font-semibold text-olive before:h-px before:min-w-4 before:flex-1 before:bg-olive/40 after:h-px after:min-w-4 after:flex-1 after:bg-olive/40 sm:text-lg xl:text-base xl:whitespace-nowrap">
-        {title}
-      </p>
-      {children}
-    </div>
   );
 }
 
