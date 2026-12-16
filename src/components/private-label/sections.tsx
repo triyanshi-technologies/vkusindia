@@ -25,8 +25,9 @@ function Photo({ locale, id, sizes, preload }: { locale: Locale; id: ProcessChap
 
 const HERO_PRODUCT = "/images/private-label/hero-product.webp";
 const HERO_PACK = "/images/private-label/hero-pack.webp";
+const HERO_RANGE = "/images/private-label/field.webp";
 
-/** Dark page header: copy on the left, three-photo collage (flower, instant powder, plain pack) on the right (below on phones). */
+/** Dark page header: copy on the left, three-photo collage of branded packs on the right (below on phones). */
 export function PrivateLabelHero({ locale, crumbs, crumbsLabel }: { locale: Locale; crumbs: Crumb[]; crumbsLabel: string }) {
   const t = privateLabel[locale];
   return (
@@ -43,15 +44,16 @@ export function PrivateLabelHero({ locale, crumbs, crumbsLabel }: { locale: Loca
               </Link>
             </SectionHeading>
 
-            <div className="reveal relative mx-auto w-full max-w-xl pb-[20%] [--reveal-x:2rem] [--reveal-y:0] lg:col-span-6 lg:max-w-none" style={stagger(1)}>
-              <div className="relative aspect-[4/3] w-[80%] overflow-hidden rounded-3xl">
-                <Photo locale={locale} id="field" sizes="(min-width: 1024px) 40vw, 80vw" preload />
+            {/* Three square photos, no overlap: the packs span two columns and two rows, the others stack beside them. */}
+            <div className="reveal mx-auto grid w-full max-w-xl grid-cols-3 gap-3 [--reveal-x:2rem] [--reveal-y:0] sm:gap-4 lg:col-span-6 lg:max-w-none" style={stagger(1)}>
+              <div className="relative col-span-2 row-span-2 overflow-hidden rounded-3xl">
+                <Image src={HERO_RANGE} alt={t.heroRangeAlt} fill sizes="(min-width: 1024px) 31vw, 62vw" preload className="object-cover" />
               </div>
-              <div className="absolute right-0 bottom-0 aspect-square w-[46%] overflow-hidden rounded-3xl ring-[6px] ring-surface-dark">
-                <Image src={HERO_PRODUCT} alt={t.heroProductAlt} fill sizes="(min-width: 1024px) 24vw, 46vw" className="object-cover" />
+              <div className="reveal-pop relative aspect-square overflow-hidden rounded-2xl sm:rounded-3xl [--reveal-i:1]">
+                <Image src={HERO_PACK} alt={t.heroPackAlt} fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover" />
               </div>
-              <div className="reveal-pop absolute bottom-0 left-[6%] aspect-square w-[36%] overflow-hidden rounded-3xl ring-[6px] ring-surface-dark [--reveal-i:1]">
-                <Image src={HERO_PACK} alt={t.heroPackAlt} fill sizes="(min-width: 1024px) 19vw, 36vw" className="object-cover" />
+              <div className="reveal-pop relative aspect-square overflow-hidden rounded-2xl sm:rounded-3xl [--reveal-i:2]">
+                <Image src={HERO_PRODUCT} alt={t.heroProductAlt} fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover" />
               </div>
             </div>
           </div>

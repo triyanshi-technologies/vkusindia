@@ -29,6 +29,7 @@ interface PrivateLabelCopy {
   why: { title: string; text: string; link?: { label: string; path: string } }[];
   /** Label printed on the packaging illustrations. */
   brandLabel: string;
+  heroRangeAlt: string;
   heroProductAlt: string;
   heroPackAlt: string;
   packagingBadges: Partial<Record<PackagingId, string[]>>;
@@ -119,8 +120,9 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
       },
     ],
     brandLabel: "Ваша марка",
-    heroProductAlt: "Растворимый цикорий высыпается из стеклянной банки",
-    heroPackAlt: "Крафт-пакет без маркировки рядом с чашкой",
+    heroRangeAlt: 'Пакет, банка и стеклянная банка с этикетками "Your Brand"',
+    heroProductAlt: 'Синяя бочка с этикеткой "Your Brand - Liquid extract"',
+    heroPackAlt: 'Оранжевый дой-пак с этикеткой "Your Brand"',
     packagingBadges: { bulk: ["Порошок 20 кг", "Кубики 35 кг"] },
     coaChecks: ["Редуцирующие сахара", "Цвет", "Экстрактивные вещества", "Влажность", "Ситовый анализ"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
@@ -210,8 +212,9 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
       },
     ],
     brandLabel: "Your brand",
-    heroProductAlt: "Instant chicory powder spilling from a glass jar",
-    heroPackAlt: "Plain kraft stand-up pouch beside a cup",
+    heroRangeAlt: "Pouch, tin and glass jar with 'Your Brand' labels",
+    heroProductAlt: "Blue drum labelled 'Your Brand - Liquid extract'",
+    heroPackAlt: "Orange stand-up pouch with a 'Your Brand' label",
     packagingBadges: { bulk: ["Powder 20 kg", "Cubes 35 kg"] },
     coaChecks: ["Reducing sugars", "Colour", "Extractable matter", "Moisture", "Sieve test"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
