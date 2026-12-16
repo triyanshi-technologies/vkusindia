@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import { chicoryProcess, processPhotos, type ProcessChapterId } from "@/content/chicory-process";
-import { PACKAGING_IDS, privateLabel } from "@/content/private-label";
+import { privateLabel } from "@/content/private-label";
 import type { Locale } from "@/i18n/config";
 import { href } from "@/i18n/routing";
 import { publicPath } from "@/lib/public-path";
@@ -15,7 +15,6 @@ import { IconArrowRight, IconCertificate, IconCheck } from "@/components/ui/icon
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-import { PackArt } from "./pack-art";
 
 const stagger = (index: number) => ({ "--reveal-i": index }) as CSSProperties;
 
@@ -26,8 +25,9 @@ function Photo({ locale, id, sizes, preload }: { locale: Locale; id: ProcessChap
 
 const HERO_PRODUCT = "/images/private-label/hero-product.webp";
 const HERO_PACK = "/images/private-label/hero-pack.webp";
+const HERO_RANGE = "/images/private-label/field.webp";
 
-/** Dark page header: copy on the left, three-photo collage (flower, instant powder, plain pack) on the right (below on phones). */
+/** Dark page header: copy on the left, three-photo collage of branded packs on the right (below on phones). */
 export function PrivateLabelHero({ locale, crumbs, crumbsLabel }: { locale: Locale; crumbs: Crumb[]; crumbsLabel: string }) {
   const t = privateLabel[locale];
   return (
@@ -44,15 +44,16 @@ export function PrivateLabelHero({ locale, crumbs, crumbsLabel }: { locale: Loca
               </Link>
             </SectionHeading>
 
-            <div className="reveal relative mx-auto w-full max-w-xl pb-[20%] [--reveal-x:2rem] [--reveal-y:0] lg:col-span-6 lg:max-w-none" style={stagger(1)}>
-              <div className="relative aspect-[4/3] w-[80%] overflow-hidden rounded-3xl">
-                <Photo locale={locale} id="field" sizes="(min-width: 1024px) 40vw, 80vw" preload />
+            {/* Three square photos, no overlap: the packs span two columns and two rows, the others stack beside them. */}
+            <div className="reveal mx-auto grid w-full max-w-xl grid-cols-3 gap-3 [--reveal-x:2rem] [--reveal-y:0] sm:gap-4 lg:col-span-6 lg:max-w-none" style={stagger(1)}>
+              <div className="relative col-span-2 row-span-2 overflow-hidden rounded-3xl">
+                <Image src={publicPath(HERO_RANGE)} unoptimized alt={t.heroRangeAlt} fill sizes="(min-width: 1024px) 31vw, 62vw" preload className="object-cover" />
               </div>
-              <div className="absolute right-0 bottom-0 aspect-square w-[46%] overflow-hidden rounded-3xl ring-[6px] ring-surface-dark">
-                <Image src={publicPath(HERO_PRODUCT)} unoptimized alt={t.heroProductAlt} fill sizes="(min-width: 1024px) 24vw, 46vw" className="object-cover" />
+              <div className="reveal-pop relative aspect-square overflow-hidden rounded-2xl sm:rounded-3xl [--reveal-i:1]">
+                <Image src={publicPath(HERO_PACK)} unoptimized alt={t.heroPackAlt} fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover" />
               </div>
-              <div className="reveal-pop absolute bottom-0 left-[6%] aspect-square w-[36%] overflow-hidden rounded-3xl ring-[6px] ring-surface-dark [--reveal-i:1]">
-                <Image src={publicPath(HERO_PACK)} unoptimized alt={t.heroPackAlt} fill sizes="(min-width: 1024px) 19vw, 36vw" className="object-cover" />
+              <div className="reveal-pop relative aspect-square overflow-hidden rounded-2xl sm:rounded-3xl [--reveal-i:2]">
+                <Image src={publicPath(HERO_PRODUCT)} unoptimized alt={t.heroProductAlt} fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover" />
               </div>
             </div>
           </div>
@@ -102,8 +103,10 @@ export function PrivateLabelSteps({ locale }: { locale: Locale }) {
   );
 }
 
-/** Packaging formats as illustrated cards. */
-export function PrivateLabelPackaging({ locale }: { locale: Locale }) {
+const BANNER = "/images/private-label/Banner_PLP_v3.webp";
+
+/** Packaging banner; the whole image links to the enquiry form on this page. */
+export function PrivateLabelPackaging({ locale, enquireLabel }: { locale: Locale; enquireLabel: string }) {
   const t = privateLabel[locale];
   return (
     <section aria-labelledby="pl-packaging-title" className="section-y bg-surface-dark">
@@ -112,32 +115,21 @@ export function PrivateLabelPackaging({ locale }: { locale: Locale }) {
           <SectionHeading eyebrow={t.packagingEyebrow} title={t.packagingTitle} id="pl-packaging-title" tone="dark" className="reveal">
             <p>{t.packagingText}</p>
           </SectionHeading>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4">
-            {PACKAGING_IDS.map((id, index) => (
-              <li key={id} className="reveal group flex flex-col overflow-hidden rounded-3xl bg-paper" style={stagger(index)}>
-                <div className="flex aspect-[4/3] items-center justify-center bg-[radial-gradient(circle_at_50%_65%,var(--color-mist),var(--color-paper)_72%)] p-5">
-                  <PackArt
-                    kind={id}
-                    label={t.brandLabel}
-                    className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col border-t border-line p-7 lg:p-8">
-                  <h3 className="font-serif text-[1.375rem] leading-snug text-ink">{t.packaging[id].title}</h3>
-                  <p className="mt-2 text-muted-strong">{t.packaging[id].text}</p>
-                  {t.packagingBadges[id] && (
-                    <ul className="mt-auto flex flex-wrap gap-2 pt-5">
-                      {t.packagingBadges[id].map((badge) => (
-                        <li key={badge} className="rounded-full bg-leaf/25 px-3 py-1 text-sm font-medium text-ink">
-                          {badge}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+          <Link
+            href="#form"
+            aria-label={enquireLabel}
+            className="reveal relative mt-12 block aspect-[7/3] overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf sm:rounded-3xl"
+            style={stagger(1)}
+          >
+            <Image
+              src={publicPath(BANNER)}
+              unoptimized
+              alt={t.packagingBannerAlt}
+              fill
+              sizes="(min-width: 1344px) 1264px, 100vw"
+              className="object-cover"
+            />
+          </Link>
         </Container>
       </Reveal>
     </section>

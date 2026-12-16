@@ -6,11 +6,11 @@ import type { Locale } from "@/i18n/config";
  */
 
 /**
- * DEMO: the retail formats are placeholders until the team confirms which packs they offer.
- * Only `bulk` (300-micron HDPE, powder 20 kg / cubes 35 kg) is confirmed by the process data.
+ * Packaging options offered in the enquiry form.
  */
 export const PACKAGING_IDS = ["pouch", "jar", "carton", "bulk"] as const;
 export type PackagingId = (typeof PACKAGING_IDS)[number];
+
 
 interface PrivateLabelCopy {
   eyebrow: string;
@@ -27,11 +27,10 @@ interface PrivateLabelCopy {
   whyEyebrow: string;
   whyTitle: string;
   why: { title: string; text: string; link?: { label: string; path: string } }[];
-  /** Label printed on the packaging illustrations. */
-  brandLabel: string;
+  packagingBannerAlt: string;
+  heroRangeAlt: string;
   heroProductAlt: string;
   heroPackAlt: string;
-  packagingBadges: Partial<Record<PackagingId, string[]>>;
   coaChecks: string[];
   registrations: string[];
   offices: { city: string; country: string }[];
@@ -118,10 +117,11 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Контакты", path: "/contact" },
       },
     ],
-    brandLabel: "Ваша марка",
-    heroProductAlt: "Растворимый цикорий высыпается из стеклянной банки",
-    heroPackAlt: "Крафт-пакет без маркировки рядом с чашкой",
-    packagingBadges: { bulk: ["Порошок 20 кг", "Кубики 35 кг"] },
+    packagingBannerAlt:
+      "Варианты упаковки под вашей маркой: порошок, гранулы, кубики, порционные саше и жидкий экстракт. Натуральное происхождение, без кофеина, без глютена, 100% вегетарианский.",
+    heroRangeAlt: 'Пакет, банка и стеклянная банка с этикетками "Your Brand"',
+    heroProductAlt: 'Синяя бочка с этикеткой "Your Brand - Liquid extract"',
+    heroPackAlt: 'Оранжевый дой-пак с этикеткой "Your Brand"',
     coaChecks: ["Редуцирующие сахара", "Цвет", "Экстрактивные вещества", "Влажность", "Ситовый анализ"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
     offices: [
@@ -209,10 +209,11 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
         link: { label: "Contacts", path: "/contact" },
       },
     ],
-    brandLabel: "Your brand",
-    heroProductAlt: "Instant chicory powder spilling from a glass jar",
-    heroPackAlt: "Plain kraft stand-up pouch beside a cup",
-    packagingBadges: { bulk: ["Powder 20 kg", "Cubes 35 kg"] },
+    packagingBannerAlt:
+      "A world of packaging possibilities: powder, granules, cubes, single-serve sachets and liquid extract under your brand. Naturally sourced, caffeine free, gluten free, 100% vegetarian.",
+    heroRangeAlt: "Pouch, tin and glass jar with 'Your Brand' labels",
+    heroProductAlt: "Blue drum labelled 'Your Brand - Liquid extract'",
+    heroPackAlt: "Orange stand-up pouch with a 'Your Brand' label",
     coaChecks: ["Reducing sugars", "Colour", "Extractable matter", "Moisture", "Sieve test"],
     registrations: ["IEC", "APEDA RCMC", "FSSAI", "GST"],
     offices: [
