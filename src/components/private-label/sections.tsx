@@ -3,12 +3,12 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import { chicoryProcess, processPhotos, type ProcessChapterId } from "@/content/chicory-process";
-import { privateLabel } from "@/content/private-label";
+import { privateLabel, type PackCardId } from "@/content/private-label";
 import type { Locale } from "@/i18n/config";
 import { href } from "@/i18n/routing";
 import { publicPath } from "@/lib/public-path";
 import { cn } from "@/lib/utils";
-import { buttonClass } from "@/components/ui/button";
+import { buttonArrowClass, buttonClass } from "@/components/ui/button";
 import { Breadcrumbs, type Crumb } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
 import { IconArrowRight, IconCertificate, IconCheck } from "@/components/ui/icons";
@@ -105,7 +105,17 @@ export function PrivateLabelSteps({ locale }: { locale: Locale }) {
 
 const BANNER = "/images/private-label/Banner_PLP_v3.webp";
 
-/** Packaging banner; the whole image links to the enquiry form on this page. */
+/** The banner split into its three groups, for screens where its text would be too small to read. */
+const PACK_CARDS: { id: PackCardId; src: string; width: number; height: number }[] = [
+  { id: "powder", src: "/images/private-label/pack-powder.webp", width: 1080, height: 1080 },
+  { id: "granules", src: "/images/private-label/pack-granules.webp", width: 1080, height: 1080 },
+  { id: "liquid", src: "/images/private-label/pack-liquid.webp", width: 1080, height: 1080 },
+];
+
+/**
+ * From lg: the packaging banner, linking to the enquiry form. Below lg: the same content as static stacked
+ * cards (not links, so a tap on a photo never jumps away); the last one carries the real enquiry button.
+ */
 export function PrivateLabelPackaging({ locale, enquireLabel }: { locale: Locale; enquireLabel: string }) {
   const t = privateLabel[locale];
   return (
@@ -115,10 +125,11 @@ export function PrivateLabelPackaging({ locale, enquireLabel }: { locale: Locale
           <SectionHeading eyebrow={t.packagingEyebrow} title={t.packagingTitle} id="pl-packaging-title" tone="dark" className="reveal">
             <p>{t.packagingText}</p>
           </SectionHeading>
+
           <Link
             href="#form"
             aria-label={enquireLabel}
-            className="reveal relative mt-12 block aspect-[7/3] overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf sm:rounded-3xl"
+            className="reveal relative mt-12 hidden aspect-[7/3] overflow-hidden rounded-3xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf lg:block"
             style={stagger(1)}
           >
             <Image
@@ -130,6 +141,35 @@ export function PrivateLabelPackaging({ locale, enquireLabel }: { locale: Locale
               className="object-cover"
             />
           </Link>
+
+          <div className="reveal mx-auto mt-10 grid max-w-[32.5rem] gap-4 lg:hidden" style={stagger(1)}>
+            {PACK_CARDS.map(({ id, src, width, height }, i) => (
+              <div key={id} className="relative">
+                <Image
+                  src={publicPath(src)}
+                  unoptimized
+                  alt={t.packagingCards[id]}
+                  width={width}
+                  height={height}
+                  sizes="(min-width: 640px) 520px, 92vw"
+                  className="h-auto w-full rounded-2xl sm:rounded-3xl"
+                />
+                {/* The last card has empty space at the bottom (below ~75%) - the enquiry button sits there. */}
+                {i === PACK_CARDS.length - 1 && (
+                  <Link
+                    href="#form"
+                    className={buttonClass({
+                      variant: "outline",
+                      className: "absolute bottom-[6%] left-1/2 -translate-x-1/2 shadow-lg sm:h-13 sm:px-7 sm:text-base",
+                    })}
+                  >
+                    {enquireLabel}
+                    <IconArrowRight className={buttonArrowClass} />
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
         </Container>
       </Reveal>
     </section>
