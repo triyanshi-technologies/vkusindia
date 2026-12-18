@@ -41,13 +41,14 @@ export async function SiteFooter({ locale, dict }: SiteFooterProps) {
     <footer className="bg-ink text-[0.9375rem] text-paper">
       <Container className="grid py-12 md:grid-cols-2 md:gap-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
         <div className="pb-10 md:pb-0 lg:col-span-4">
-          <Link href={href(locale)} className="grid size-24 place-items-center rounded-full bg-paper lg:size-32">
+          {/* Badge trimmed to its circle; a thin white ring lifts its dark edge off the footer. */}
+          <Link href={href(locale)} className="block size-24 rounded-full bg-paper p-1 lg:size-32 lg:p-1.5">
             <Image
-              src="/images/brand/VKUSINDIA_LOGO_V2.png"
+              src="/images/brand/VKUSINDIA_LOGO_V2_badge.png"
               alt={company.brand[locale]}
-              width={257}
-              height={244}
-              className="h-auto w-[88%]"
+              width={236}
+              height={236}
+              className="size-full"
             />
           </Link>
           <p className="mt-6 max-w-xs text-paper/70">{dict.footer.about}</p>

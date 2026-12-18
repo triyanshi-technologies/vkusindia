@@ -77,7 +77,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Principles locale={lang} eyebrow={t.approachEyebrow} title={t.approachTitle} />
       <ProcessSteps eyebrow={t.processEyebrow} title={t.processTitle} steps={t.processSteps} />
       <Faq locale={lang} enquireLabel={dict.common.enquire} />
-      <ContactBand locale={lang} dict={dict} />
+      <ContactBand locale={lang} dict={dict} className="section-t" />
     </>
   );
 }

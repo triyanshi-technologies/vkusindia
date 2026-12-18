@@ -7,13 +7,14 @@ import { href } from "@/i18n/routing";
 import { buttonArrowClass, buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { IconArrowRight, IconPhone, IconWhatsApp } from "@/components/ui/icons";
+import { cn } from "@/lib/utils";
 
 /** Closing call-to-action used at the bottom of most pages. */
-export function ContactBand({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function ContactBand({ locale, dict, className }: { locale: Locale; dict: Dictionary; className?: string }) {
   const { callPhone } = company;
 
   return (
-    <section aria-labelledby="contact-band-title" className="section-b">
+    <section aria-labelledby="contact-band-title" className={cn("section-b", className)}>
       <Container>
         <div className="relative grid items-center gap-10 overflow-hidden rounded-[2rem] bg-surface-dark px-6 py-12 sm:px-12 lg:grid-cols-12 lg:px-16 lg:py-16">
           <LeafMark className="pointer-events-none absolute -right-16 -bottom-24 w-[26rem] text-leaf/[0.12] lg:right-[38%]" />
