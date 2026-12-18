@@ -13,6 +13,7 @@ import { IconArrowRight, IconMail, IconWhatsApp } from "@/components/ui/icons";
 import { LanguageSwitcher } from "./language-switcher";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
+import { TopBarMenu } from "./top-bar-menu";
 import type { MenuProduct } from "./products-menu";
 
 interface SiteHeaderProps {
@@ -50,10 +51,10 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
         <Container className="flex h-[4.5rem] items-center gap-3 lg:gap-3 lg:h-20 xl:gap-6">
           <Link href={href(locale)} className="shrink-0" aria-label={company.brand[locale]}>
             <Image
-              src="/images/brand/logo-temp.png"
-              alt={`${company.brand[locale]} - ${company.tagline[locale]}`}
-              width={1536}
-              height={1024}
+              src="/images/brand/VKUSINDIA_LOGO_V2.png"
+              alt={company.brand[locale]}
+              width={257}
+              height={244}
               preload
               className="h-14 w-auto lg:h-[4.5rem]"
             />
@@ -94,35 +95,27 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
   );
 }
 
-function TopBar({ dict }: SiteHeaderProps) {
+function TopBar({ locale, dict }: SiteHeaderProps) {
   return (
     <div className="hidden bg-ink text-[0.8125rem] text-paper/75 md:block">
       <Container className="flex h-10 items-center justify-between gap-3 xl:gap-6">
         <p className="whitespace-nowrap text-paper">{dict.topBar.welcome}</p>
-        <ul className="flex items-center gap-3 whitespace-nowrap xl:gap-6">
-          {/* One number per country keeps the bar from crowding on tablets. */}
-          {phoneGroups.flatMap(({ phones }) => phones.slice(0, 1)).map((phone) => (
-            <li key={phone.href}>
-              <a
-                href={phone.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 transition-colors hover:text-paper"
-              >
-                <IconWhatsApp className="text-leaf" />
-                {phone.display}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a
-              href={`mailto:${company.email}`}
-              className="flex items-center gap-2 transition-colors hover:text-paper"
-            >
-              <IconMail className="text-leaf" />
-              {company.email}
-            </a>
-          </li>
+        <ul className="flex items-center gap-4 whitespace-nowrap xl:gap-6">
+          <TopBarMenu
+            icon={<IconWhatsApp className="shrink-0 text-leaf" />}
+            label={dict.common.whatsapp}
+            hint={dict.topBar.allWhatsapp}
+            groups={phoneGroups.map(({ country, phones }) => ({
+              label: country[locale],
+              links: phones.map((phone) => ({ href: phone.href, text: phone.display })),
+            }))}
+          />
+          <TopBarMenu
+            icon={<IconMail className="shrink-0 text-leaf" />}
+            label={dict.common.email}
+            hint={dict.topBar.allEmails}
+            groups={[{ links: company.emails.map((email) => ({ href: `mailto:${email}`, text: email })) }]}
+          />
         </ul>
       </Container>
     </div>

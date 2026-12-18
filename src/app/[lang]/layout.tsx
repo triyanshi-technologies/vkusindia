@@ -71,7 +71,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         legalName: "VKUS INDIA FOODS LLP",
         alternateName: brandNames,
         url: SITE_URL,
-        logo: absoluteUrl("/images/brand/logo-header.png"),
+        logo: absoluteUrl("/images/brand/VKUSINDIA_LOGO_V2.png"),
         email: company.email,
         telephone: company.phones.map((p) => p.display),
         address: {

@@ -69,7 +69,9 @@
     "whatsappGreeting": "Здравствуйте! Интересует: {product}"
   },
   "topBar": {
-    "welcome": "Добро пожаловать во «Вкусы Индии»!"
+    "welcome": "Добро пожаловать во «Вкусы Индии»!",
+    "allWhatsapp": "все номера WhatsApp",
+    "allEmails": "все адреса почты"
   },
   "home": {
     "eyebrow": "Вкусы Индии",

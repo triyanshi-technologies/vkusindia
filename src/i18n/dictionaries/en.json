@@ -69,7 +69,9 @@
     "whatsappGreeting": "Hello! I am interested in: {product}"
   },
   "topBar": {
-    "welcome": "Welcome to VKUS India!"
+    "welcome": "Welcome to VKUS India!",
+    "allWhatsapp": "all WhatsApp numbers",
+    "allEmails": "all email addresses"
   },
   "home": {
     "eyebrow": "VKUS India",
