@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/config";
  */
 export const PACKAGING_IDS = ["pouch", "jar", "carton", "bulk"] as const;
 export type PackagingId = (typeof PACKAGING_IDS)[number];
+export type PackCardId = "powder" | "granules" | "liquid";
 
 
 interface PrivateLabelCopy {
@@ -28,6 +29,8 @@ interface PrivateLabelCopy {
   whyTitle: string;
   why: { title: string; text: string; link?: { label: string; path: string } }[];
   packagingBannerAlt: string;
+  /** Mobile/tablet cards that replace the banner. */
+  packagingCards: Record<PackCardId, string>;
   heroRangeAlt: string;
   heroProductAlt: string;
   heroPackAlt: string;
@@ -119,6 +122,11 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     ],
     packagingBannerAlt:
       "Варианты упаковки под вашей маркой: порошок, гранулы, кубики, порционные саше и жидкий экстракт. Натуральное происхождение, без кофеина, без глютена, 100% вегетарианский.",
+    packagingCards: {
+      powder: "Порошок под вашей маркой: пакеты, жестяная и стеклянная банки. Натуральное происхождение, без кофеина, без глютена, 100% вегетарианский.",
+      granules: "Гранулы и кубики под вашей маркой: пакеты, банка и стеклянная банка. Варианты упаковки: порошок, гранулы, кубики, порционные саше, жидкий экстракт.",
+      liquid: "Саше и жидкий экстракт под вашей маркой: порционные саше, коробка, дой-пак с носиком и бочка.",
+    },
     heroRangeAlt: 'Пакет, банка и стеклянная банка с этикетками "Your Brand"',
     heroProductAlt: 'Синяя бочка с этикеткой "Your Brand - Liquid extract"',
     heroPackAlt: 'Оранжевый дой-пак с этикеткой "Your Brand"',
@@ -211,6 +219,11 @@ export const privateLabel: Record<Locale, PrivateLabelCopy> = {
     ],
     packagingBannerAlt:
       "A world of packaging possibilities: powder, granules, cubes, single-serve sachets and liquid extract under your brand. Naturally sourced, caffeine free, gluten free, 100% vegetarian.",
+    packagingCards: {
+      powder: "Powder under your brand: pouches, a tin and a glass jar. Naturally sourced, caffeine free, gluten free, 100% vegetarian.",
+      granules: "Granules and cubes under your brand: pouches, a tin and a glass jar. Packaging variants: powder, granules, cubes, single serve, liquid extract.",
+      liquid: "Sachets and liquid extract under your brand: single-serve sachets, a carton, a spouted pouch and a drum.",
+    },
     heroRangeAlt: "Pouch, tin and glass jar with 'Your Brand' labels",
     heroProductAlt: "Blue drum labelled 'Your Brand - Liquid extract'",
     heroPackAlt: "Orange stand-up pouch with a 'Your Brand' label",
