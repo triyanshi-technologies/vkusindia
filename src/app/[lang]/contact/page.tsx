@@ -2,16 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ContactForm } from "@/components/forms/contact-form";
-import { ContactPeople } from "@/components/ui/contact-people";
 import { Container } from "@/components/ui/container";
-import {
-  IconArrowUpRight,
-  IconMail,
-  IconPin,
-  IconWhatsApp,
-} from "@/components/ui/icons";
+import { IconMail, IconPin, IconWhatsApp } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";
-import { company, mapLinks, offices, phoneGroups } from "@/content/company";
+import { company, offices, phoneGroups } from "@/content/company";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
@@ -79,62 +73,31 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                     ))}
                   </ul>
                 </div>
-              ))}
-              <div className="mt-5 border-t border-line pt-5">
-                <a
-                  href={company.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  <IconWhatsApp className="text-olive" /> {dict.common.writeWhatsapp}
-                </a>
-              </div>
-            </div>
+              ))}            </div>
 
             <div className={cardClass}>
               <h2 className={labelClass}>{dict.common.email}</h2>
-              <a href={`mailto:${company.email}`} className={`${linkClass} mt-4`}>
-                <IconMail className="text-olive" /> {company.email}
-              </a>
+              <ul className="mt-4 space-y-3">
+                {company.emails.map((email) => (
+                  <li key={email}>
+                    <a href={`mailto:${email}`} className={linkClass}>
+                      <IconMail className="text-olive" /> {email}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className={cardClass}>
               <h2 className={labelClass}>{t.office}</h2>
-              {offices.map((office) => {
-                const maps = mapLinks(office.mapQuery);
-                return (
-                  <div key={office.mapQuery} className="mt-4 border-line not-first-of-type:mt-6 not-first-of-type:border-t not-first-of-type:pt-6">
-                    <p className="font-medium text-ink">{office.country[lang]}</p>
-                    <address className="mt-2 flex gap-3 text-lg leading-relaxed text-ink not-italic">
-                      <IconPin className="mt-1.5 shrink-0 text-olive" />
-                      {office.full[lang]}
-                    </address>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {[
-                        { href: maps.yandex, label: dict.common.yandexMaps },
-                        { href: maps.google, label: dict.common.googleMaps },
-                      ].map((map) => (
-                        <a
-                          key={map.href}
-                          href={map.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-mist px-4 text-[0.9375rem] text-ink transition-colors hover:bg-leaf"
-                        >
-                          {map.label}
-                          <IconArrowUpRight className="size-4" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className={cardClass}>
-              <h2 className={labelClass}>{t.people}</h2>
-              <ContactPeople locale={lang} className="mt-4" />
+              <ul className="mt-4 space-y-3">
+                {offices.map((office) => (
+                  <li key={office.country.en} className="flex items-center gap-3 text-lg text-ink">
+                    <IconPin className="shrink-0 text-olive" />
+                    {office.place[lang]}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 

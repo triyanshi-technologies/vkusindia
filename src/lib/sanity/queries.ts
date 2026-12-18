@@ -32,10 +32,11 @@ export const CERTIFICATES_QUERY = /* groq */ `
   *[_type == "certificate" && defined(file.asset)] | order(orderRank asc, _createdAt asc) {
     _id,
     title,
+    category,
     description,
     issuer,
+    markets,
     number,
-    issuedAt,
     "logo": select(defined(logo.asset) => logo {
       asset,
       crop,
@@ -50,11 +51,12 @@ export const CERTIFICATES_QUERY = /* groq */ `
 export interface CertificateRow {
   _id: string;
   title: Localized;
+  category: string | null;
   description: Partial<Localized> | null;
-  issuer: string | null;
+  /** Older documents hold one plain string from before the field became RU/EN. */
+  issuer: Partial<Localized> | string | null;
+  markets: Partial<Localized> | null;
   number: string | null;
-  /** YYYY-MM-DD */
-  issuedAt: string | null;
   logo: SanityImageField | null;
   pdf: string;
 }

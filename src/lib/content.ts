@@ -9,6 +9,7 @@ import type {
   Certificate,
   CategoryWithProducts,
   CmsImage,
+  Localized,
   Product,
   ProductSummary,
   VariantGroup,
@@ -68,20 +69,16 @@ function pdfUrl(row: CertificateRow): string {
 }
 
 export async function getCertificates(locale: Locale): Promise<Certificate[]> {
-  // Sanity dates are plain YYYY-MM-DD; UTC keeps the day from shifting by time zone.
-  const date = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const text = (value: Partial<Localized> | string | null) =>
+    (typeof value === "string" ? value : value?.[locale])?.trim() || undefined;
   return (await fetchCertificates()).map((row) => ({
     id: row._id,
     title: row.title[locale],
-    description: row.description?.[locale]?.trim() || undefined,
-    issuer: row.issuer?.trim() || undefined,
+    category: row.category ?? undefined,
+    description: text(row.description),
+    issuer: text(row.issuer),
+    markets: text(row.markets),
     number: row.number?.trim() || undefined,
-    issuedAt: row.issuedAt ? date.format(new Date(row.issuedAt)) : undefined,
     logo: row.logo ? toCmsImage(row.logo) : undefined,
     pdf: pdfUrl(row),
   }));

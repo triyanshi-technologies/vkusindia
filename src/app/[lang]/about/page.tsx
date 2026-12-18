@@ -6,10 +6,8 @@ import { notFound } from "next/navigation";
 import { ContactBand } from "@/components/sections/contact-band";
 import { Principles } from "@/components/sections/principles";
 import { Container } from "@/components/ui/container";
-import { ContactPeople } from "@/components/ui/contact-people";
 import { IconCheck } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";
-import { offices } from "@/content/company";
 import { about, heroImage, welcome } from "@/content/pages";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -87,25 +85,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
                 sizes="(min-width: 1024px) 480px, 92vw"
                 className="object-cover"
               />
-            </div>
-
-            <div className="rounded-3xl border border-line p-7">
-              <h2 className="font-serif text-xl text-ink">{dict.about.teamTitle}</h2>
-              <ContactPeople locale={lang} className="mt-5" />
-            </div>
-
-            <div className="rounded-3xl border border-line p-7">
-              <h2 className="font-serif text-xl text-ink">{dict.about.legalTitle}</h2>
-              <dl className="mt-4 space-y-3 text-[0.9375rem]">
-                {offices.map((office) => (
-                  <div key={office.mapQuery}>
-                    <dt className="text-muted-strong">
-                      {dict.common.address} ({office.country[lang]})
-                    </dt>
-                    <dd className="text-ink">{office.full[lang]}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </aside>
         </Container>

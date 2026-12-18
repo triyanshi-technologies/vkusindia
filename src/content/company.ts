@@ -18,6 +18,8 @@ export const company = {
   callPhone: { display: "+91 98250 77622", href: `tel:${PRIMARY_PHONE}` },
   whatsappUrl: `https://wa.me/${PRIMARY_PHONE.slice(1)}`,
 
+  /** Main address first: it is the one used where only a single email fits. */
+  emails: ["info@vkusindia.com", "vkusindiafoods@gmail.com"],
   email: "info@vkusindia.com",
 
   /** Registered (Moscow) office: legal details, privacy policy and structured data. */
@@ -33,27 +35,10 @@ export const company = {
       ru: "ул. Бутлерова, д. 17Б",
       en: "17B Butlerova Street",
     } satisfies Localized,
-    mapQuery: "Москва, ул. Бутлерова, 17Б",
   },
 
-  people: [
-    {
-      country: RUSSIA,
-      members: [
-        { name: { ru: "Елена", en: "Elena" } satisfies Localized },
-      ],
-    },
-    {
-      country: INDIA,
-      members: [
-        { name: { ru: "Бирджу Патель", en: "Birju Patel" } satisfies Localized },
-        { name: { ru: "Канхай Чавда", en: "Kanhai Chavda" } satisfies Localized },
-      ],
-    },
-  ],
 } as const;
 
-export type ContactPerson = { name: Localized; role?: Localized };
 
 /** Phone numbers grouped by country, India first. */
 export const phoneGroups = [INDIA, RUSSIA].map((country) => ({
@@ -61,27 +46,11 @@ export const phoneGroups = [INDIA, RUSSIA].map((country) => ({
   phones: company.phones.filter((phone) => phone.country === country),
 }));
 
-/** Offices in the order they are listed; `map` picks the service that knows the area best. */
+/** Offices as shown publicly: city and region only. */
 export const offices = [
-  { country: RUSSIA, full: company.address.full, mapQuery: company.address.mapQuery, map: "yandex" },
-  {
-    country: INDIA,
-    full: {
-      ru: "Madhuli Empire, 1-й этаж, Ройал-парк 6, Калавад-роуд, Раджкот, Гуджарат, Индия",
-      en: "Madhuli Empire, First Floor, 6 - Royal Park, Kalawad Road, Rajkot, Gujarat, India",
-    } satisfies Localized,
-    mapQuery: "Madhuli Empire, Royal Park, Kalawad Road, Rajkot, Gujarat, India",
-    map: "google",
-  },
+  { country: RUSSIA, place: { ru: "Москва, Россия", en: "Moscow, Russia" } satisfies Localized },
+  { country: INDIA, place: { ru: "Раджкот, Гуджарат", en: "Rajkot, Gujarat" } satisfies Localized },
 ] as const;
-
-export function mapLinks(query: string) {
-  const q = encodeURIComponent(query);
-  return {
-    yandex: `https://yandex.ru/maps/?text=${q}`,
-    google: `https://www.google.com/maps/search/?api=1&query=${q}`,
-  };
-}
 
 export function whatsappLink(text?: string) {
   return text ? `${company.whatsappUrl}?text=${encodeURIComponent(text)}` : company.whatsappUrl;

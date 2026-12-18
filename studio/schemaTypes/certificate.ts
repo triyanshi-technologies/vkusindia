@@ -1,6 +1,17 @@
 import { defineField, defineType } from "sanity";
 
-/** A certificate on the /certifications page: card text plus the PDF opened in the on-site viewer. */
+/** Badge options; the site shows each in RU/EN (labels live in the site dictionaries). */
+const CATEGORIES = [
+  { title: "Registration", value: "registration" },
+  { title: "Tax", value: "tax" },
+  { title: "Food safety", value: "food-safety" },
+  { title: "Quality management", value: "quality" },
+  { title: "Export", value: "export" },
+  { title: "Organic", value: "organic" },
+  { title: "Halal", value: "halal" },
+];
+
+/** A certificate card on the /certifications page; the required PDF opens in a new tab. */
 export const certificate = defineType({
   name: "certificate",
   title: "Certificate",
@@ -10,19 +21,27 @@ export const certificate = defineType({
       name: "title",
       title: "Title",
       type: "localeString",
+      description: "Short name, e.g. FSSAI, ISO 22000, APEDA.",
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "category",
+      title: "Badge",
+      type: "string",
+      description: "Shown next to the title. Optional.",
+      options: { list: CATEGORIES, layout: "dropdown" },
     }),
     defineField({
       name: "description",
       title: "Short description",
       type: "localeText",
-      description: "One or two sentences on the card. Optional.",
+      description: "One or two sentences on the card (up to ~200 characters). Optional.",
     }),
     defineField({
       name: "issuer",
-      title: "Issued by",
-      type: "string",
-      description: "e.g. FSSAI, APEDA, ISO. Optional.",
+      title: "Issued by (full name)",
+      type: "localeString",
+      description: "e.g. Food Safety and Standards Authority of India. Optional.",
     }),
     defineField({
       name: "number",
@@ -31,17 +50,16 @@ export const certificate = defineType({
       description: "Optional.",
     }),
     defineField({
-      name: "issuedAt",
-      title: "Issue date",
-      type: "date",
-      description: "Optional.",
-      options: { dateFormat: "DD.MM.YYYY" },
+      name: "markets",
+      title: "Markets",
+      type: "localeString",
+      description: "e.g. India - mandatory food-safety licence. Optional.",
     }),
     defineField({
       name: "logo",
       title: "Issuer logo",
       type: "image",
-      description: "Shown on the card. Optional - a certificate icon is shown when empty.",
+      description: "Shown on the card. Optional - a shield icon is shown when empty.",
     }),
     defineField({
       name: "file",

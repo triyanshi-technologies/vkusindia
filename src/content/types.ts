@@ -31,11 +31,12 @@ export interface CmsImage {
 export interface Certificate {
   id: string;
   title: string;
+  /** Badge id from the Studio list, e.g. "food-safety". */
+  category?: string;
   description?: string;
   issuer?: string;
+  markets?: string;
   number?: string;
-  /** Formatted for the locale, e.g. "12 March 2025". */
-  issuedAt?: string;
   logo?: CmsImage;
   pdf: string;
 }

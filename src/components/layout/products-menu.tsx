@@ -135,7 +135,7 @@ export function ProductsMenu({ label, href, products }: ProductsMenuProps) {
           <ProductTiles
             products={products}
             className="grid grid-cols-6 gap-4 xl:gap-6"
-            imageClassName="aspect-[4/5]"
+            imageClassName="aspect-[3/2]"
             sizes="(min-width: 1344px) 380px, 29vw"
           />
         </Container>

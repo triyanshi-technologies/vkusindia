@@ -3,8 +3,8 @@
     "siteName": "VKUS India",
     "titleTemplate": "%s - VKUS India",
     "home": {
-      "title": "VKUS India - natural chicory from India",
-      "description": "VKUS India supplies chicory from India: sun-dried and roasted cubes, granules, roasted and instant powder, and liquid extract. Moscow office. Send an enquiry for your volume in kilograms."
+      "title": "VKUS India - Taste of India | Natural Chicory",
+      "description": "VKUS India - Taste of India. Manufacturer and exporter of natural chicory: sun-dried and roasted cubes, granules, roasted and instant powder, and liquid extract. Send an enquiry for your volume."
     },
     "about": {
       "title": "About the company",
@@ -64,10 +64,7 @@
     "writeWhatsapp": "Message on WhatsApp",
     "email": "Email",
     "phone": "Phone",
-    "address": "Address",
     "legalEntity": "Legal entity",
-    "yandexMaps": "Yandex Maps",
-    "googleMaps": "Google Maps",
     "backHome": "Back to home",
     "whatsappGreeting": "Hello! I am interested in: {product}"
   },
@@ -75,7 +72,7 @@
     "welcome": "Welcome to VKUS India!"
   },
   "home": {
-    "eyebrow": "VKUS India · Moscow",
+    "eyebrow": "VKUS India",
     "titleLead": "Natural chicory",
     "titleAccent": "from India",
     "stats": {
@@ -124,9 +121,7 @@
   "about": {
     "eyebrow": "About the company",
     "title": "VKUS India",
-    "rangeTitle": "Our range includes",
-    "teamTitle": "Contact persons",
-    "legalTitle": "Company details"
+    "rangeTitle": "Our range includes"
   },
   "product": {
     "category": "Category",
@@ -149,7 +144,6 @@
     "title": "Get in touch",
     "intro": "Call, write on WhatsApp or email us. For product enquiries, use the form on the product page or below.",
     "office": "Office",
-    "people": "Contact persons",
     "formTitle": "Write to us"
   },
   "form": {
@@ -206,12 +200,21 @@
     "empty": "Certificates will appear here soon.",
     "issuer": "Issued by",
     "number": "Number",
-    "issuedAt": "Issue date",
+    "markets": "Markets",
+    "categories": {
+      "registration": "Registration",
+      "tax": "Tax",
+      "food-safety": "Food safety",
+      "quality": "Quality management",
+      "export": "Export",
+      "organic": "Organic",
+      "halal": "Halal"
+    },
     "view": "View certificate",
     "opensInNewTab": "(PDF, opens in a new tab)"
   },
   "footer": {
-    "about": "Supplying natural chicory from India. Office in Moscow.",
+    "about": "Manufacturing and supplying natural chicory worldwide.",
     "products": "Products",
     "company": "Company",
     "contacts": "Contacts",

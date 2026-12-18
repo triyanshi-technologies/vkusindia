@@ -22,7 +22,6 @@ interface SiteHeaderProps {
 
 export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
   const listed = await getListedProducts(locale);
-  const [primaryPhone] = company.phones;
 
   const items = [
     { href: href(locale), label: dict.nav.home, exact: true },
@@ -81,12 +80,6 @@ export async function SiteHeader({ locale, dict }: SiteHeaderProps) {
               items={items}
               productsHref={productsHref}
               products={menuProducts}
-              contact={{
-                phone: primaryPhone.display,
-                phoneHref: primaryPhone.href,
-                email: company.email,
-                whatsappHref: company.whatsappUrl,
-              }}
               cta={{ href: enquireHref, label: dict.common.enquire }}
               labels={{
                 open: dict.nav.openMenu,

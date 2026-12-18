@@ -201,14 +201,13 @@ export default async function ProductPage({ params }: Props) {
                     <IconWhatsApp className="text-olive" /> {primaryPhone.display}
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={`mailto:${company.email}`}
-                    className="flex items-center gap-3 hover:text-olive"
-                  >
-                    <IconMail className="text-olive" /> {company.email}
-                  </a>
-                </li>
+                {company.emails.map((email) => (
+                  <li key={email}>
+                    <a href={`mailto:${email}`} className="flex items-center gap-3 hover:text-olive">
+                      <IconMail className="text-olive" /> {email}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="lg:col-span-8">

@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 
-import { company, mapLinks, offices, phoneGroups } from "@/content/company";
+import { company, offices, phoneGroups } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
@@ -82,34 +82,20 @@ export async function SiteFooter({ locale, dict }: SiteFooterProps) {
                 ))}
               </div>
             ))}
-            <a
-              href={company.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 transition-colors hover:text-leaf"
-            >
-              <IconWhatsApp className="shrink-0 text-leaf" /> WhatsApp
-            </a>
-            <a
-              href={`mailto:${company.email}`}
-              className="flex items-center gap-3 transition-colors hover:text-leaf"
-            >
-              <IconMail className="shrink-0 text-leaf" /> {company.email}
-            </a>
-            {offices.map((office) => (
+            {company.emails.map((email) => (
               <a
-                key={office.mapQuery}
-                href={mapLinks(office.mapQuery)[office.map]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex gap-3 text-paper/70 transition-colors hover:text-leaf"
+                key={email}
+                href={`mailto:${email}`}
+                className="flex items-center gap-3 transition-colors hover:text-leaf"
               >
-                <IconPin className="mt-1 shrink-0 text-leaf" />
-                <span>
-                  <span className="block text-paper">{office.country[locale]}</span>
-                  {office.full[locale]}
-                </span>
+                <IconMail className="shrink-0 text-leaf" /> {email}
               </a>
+            ))}
+            {offices.map((office) => (
+              <p key={office.country.en} className="flex items-center gap-3 text-paper/70">
+                <IconPin className="shrink-0 text-leaf" />
+                {office.place[locale]}
+              </p>
             ))}
           </address>
         </div>

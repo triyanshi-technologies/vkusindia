@@ -5,13 +5,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 
 import { Container } from "@/components/ui/container";
 import { buttonClass } from "@/components/ui/button";
-import {
-  IconChevronDown,
-  IconClose,
-  IconMail,
-  IconMenu,
-  IconWhatsApp,
-} from "@/components/ui/icons";
+import { IconChevronDown, IconClose, IconMenu } from "@/components/ui/icons";
 
 import { NavLink } from "./nav-link";
 import { ProductTiles, type MenuProduct } from "./products-menu";
@@ -21,7 +15,6 @@ interface MobileMenuProps {
   /** The nav item rendered as an accordion of product tiles. */
   productsHref: string;
   products: MenuProduct[];
-  contact: { phone: string; phoneHref: string; email: string; whatsappHref: string };
   cta: { href: string; label: string };
   labels: { open: string; close: string; nav: string };
 }
@@ -33,7 +26,6 @@ export function MobileMenu({
   items,
   productsHref,
   products,
-  contact,
   cta,
   labels,
 }: MobileMenuProps) {
@@ -107,7 +99,7 @@ export function MobileMenu({
                       <ProductTiles
                         products={products}
                         className="grid grid-cols-2 gap-x-3 gap-y-5 pb-6 sm:grid-cols-3 sm:gap-x-4"
-                        imageClassName="aspect-square"
+                        imageClassName="aspect-[3/2]"
                         sizes="(min-width: 640px) 45vw, 68vw"
                         eager={open}
                       />
@@ -122,30 +114,9 @@ export function MobileMenu({
             </ul>
           </nav>
 
-          <div className="space-y-3 text-[0.9375rem]">
-            <a
-              href={contact.phoneHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3"
-            >
-              <IconWhatsApp className="text-olive" /> {contact.phone}
-            </a>
-            <a href={`mailto:${contact.email}`} className="flex items-center gap-3">
-              <IconMail className="text-olive" /> {contact.email}
-            </a>
-            <a
-              href={contact.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3"
-            >
-              <IconWhatsApp className="text-olive" /> WhatsApp
-            </a>
-            <Link href={cta.href} className={buttonClass({ className: "mt-4 w-full" })}>
-              {cta.label}
-            </Link>
-          </div>
+          <Link href={cta.href} className={buttonClass({ className: "mt-4 w-full" })}>
+            {cta.label}
+          </Link>
         </Container>
       </div>
     </>

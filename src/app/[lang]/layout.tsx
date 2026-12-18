@@ -58,6 +58,9 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
 
+  // Every name people may search for; tells search engines they are one brand.
+  const brandNames = [company.brand.en, company.brand.ru, "vkusindia", "Taste of India"];
+
   const organization = {
     "@context": "https://schema.org",
     "@graph": [
@@ -65,7 +68,8 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: company.brand[lang],
-        alternateName: company.brand[lang === "ru" ? "en" : "ru"],
+        legalName: "VKUS INDIA FOODS LLP",
+        alternateName: brandNames,
         url: SITE_URL,
         logo: absoluteUrl("/images/brand/logo-header.png"),
         email: company.email,
@@ -89,6 +93,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: company.brand[lang],
+        alternateName: brandNames,
         inLanguage: lang,
         publisher: { "@id": `${SITE_URL}/#organization` },
       },

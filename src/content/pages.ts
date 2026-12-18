@@ -3,8 +3,8 @@ import type { Localized } from "./types";
 /** Page copy for the home and about pages. */
 
 export const welcome: Localized = {
-  ru: "Добро пожаловать во «Вкусы Индии» - надёжное имя в мировой индустрии импорта и экспорта продуктов питания. С твёрдой приверженностью качеству, надёжности и удовлетворённости клиентов мы специализируемся на поиске и поставке широкого ассортимента высококачественных продуктов питания на международных рынках.",
-  en: "Welcome to VKUS India - a trusted name in the global food import and export industry. With a firm commitment to quality, reliability and customer satisfaction, we specialise in sourcing and supplying a wide range of high-quality food products across international markets.",
+  ru: "Добро пожаловать во «Вкусы Индии» - надёжное имя в мировой пищевой индустрии в качестве производителя, импортёра и экспортёра. С твёрдой приверженностью качеству, надёжности и удовлетворённости клиентов мы специализируемся на производстве, поиске и поставке широкого ассортимента высококачественных продуктов питания на мировых рынках.",
+  en: "Welcome to VKUS India - a trusted name in the global food industry as a manufacturer, importer and exporter. With a firm commitment to quality, reliability and customer satisfaction, we specialise in manufacturing, sourcing and supplying a wide range of high-quality food products across global markets.",
 };
 
 export const heroLead: Localized = {

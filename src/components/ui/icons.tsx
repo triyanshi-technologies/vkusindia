@@ -162,19 +162,19 @@ export const IconGlobe = (p: IconProps) => (
 );
 
 /** Document with a seal - certificates. */
+export const IconShieldCheck = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" />
+    <path d="m9 12 2 2 4-4" />
+  </Stroke>
+);
+
 export const IconCertificate = (p: IconProps) => (
   <Stroke {...p}>
     <path d="M14 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V10" />
     <path d="M8.5 7.5h7M8.5 11h4" />
     <circle cx="17.5" cy="15" r="2.5" />
     <path d="m16 17.2-.8 3.8 2.3-1.2 2.3 1.2-.8-3.8" />
-  </Stroke>
-);
-
-export const IconUser = (p: IconProps) => (
-  <Stroke {...p}>
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4 21c1.3-4 4.4-6 8-6s6.7 2 8 6" />
   </Stroke>
 );
 
